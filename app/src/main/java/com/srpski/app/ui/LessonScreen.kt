@@ -93,13 +93,17 @@ fun LessonScreen(viewModel: LessonViewModel, onExit: () -> Unit) {
                 "videoTranslate" -> VideoTranslateExercise(exercise, state, viewModel)
                 "videoGist" -> VideoGistExercise(exercise, state, viewModel)
                 "videoCloze" -> VideoClozeExercise(exercise, state, viewModel)
+                "videoWatch" -> VideoWatchExercise(exercise, viewModel)
+                "videoQuestion" -> VideoQuestionExercise(exercise, state, viewModel)
                 else -> Text(t("Nepoznat tip vežbe: ", "Unsupported exercise type: ") + exercise.type)
             }
         }
 
         Spacer(Modifier.height(20.dp))
         val feedback = state.feedback
-        if (feedback == null) {
+        if (exercise.type == "videoWatch") {
+            // Nothing to grade: the watch step has its own "go to the questions" button.
+        } else if (feedback == null) {
             // Available on every question: reveals the answer, schedules a review, no XP lost.
             TextButton(onClick = viewModel::dontKnow) { Text(t("Ne znam", "I don't know")) }
         } else {
@@ -440,6 +444,67 @@ private fun VideoClozeExercise(exercise: ExerciseDef, state: LessonUiState, view
         Spacer(Modifier.height(12.dp))
     }
     AnswerField(state, t("Reč koja nedostaje", "Missing word"), viewModel::submitText)
+}
+
+/** Watch a 1–3 minute stretch, optionally with the Serbian captions, then go to the questions. */
+@Composable
+private fun VideoWatchExercise(exercise: ExerciseDef, viewModel: LessonViewModel) {
+    val videoId = exercise.youtubeId
+    if (videoId == null) { Text(t("Nedostaje video", "Missing video reference")); return }
+    val seconds = ((exercise.endSec ?: 0) - (exercise.startSec ?: 0)).coerceAtLeast(0)
+    val length = "%d:%02d".format(seconds / 60, seconds % 60)
+    Instruction(t("Pogledaj i odgovori", "Watch and answer"))
+    Spacer(Modifier.height(6.dp))
+    Text(
+        t("Pogledaj snimak ($length), pa odgovori na pitanja o njemu.",
+            "Watch the clip ($length), then answer questions about it."),
+        style = MaterialTheme.typography.titleMedium
+    )
+    Spacer(Modifier.height(12.dp))
+    YouTubeClipPlayer(videoId = videoId, startSec = exercise.startSec, endSec = exercise.endSec)
+    val transcript = exercise.transcriptSr.orEmpty()
+    if (transcript.isNotBlank()) {
+        var showText by remember { mutableStateOf(false) }
+        Spacer(Modifier.height(8.dp))
+        TextButton(onClick = { showText = !showText }) {
+            Text(if (showText) t("Sakrij tekst", "Hide captions") else t("Prikaži tekst", "Show captions"))
+        }
+        if (showText) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(transcript, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+    Button(onClick = viewModel::next) { Text(t("Na pitanja", "Go to the questions")) }
+}
+
+/** A question about the stretch watched before; the clip can be replayed inline. */
+@Composable
+private fun VideoQuestionExercise(exercise: ExerciseDef, state: LessonUiState, viewModel: LessonViewModel) {
+    Instruction(t("Pitanje o snimku", "Question about the video"))
+    Spacer(Modifier.height(8.dp))
+    Text(
+        t(exercise.promptSr ?: exercise.promptEn.orEmpty(), exercise.promptEn ?: exercise.promptSr.orEmpty()),
+        style = MaterialTheme.typography.titleLarge
+    )
+    val videoId = exercise.youtubeId
+    if (videoId != null) {
+        var rewatch by remember { mutableStateOf(false) }
+        TextButton(onClick = { rewatch = !rewatch }) {
+            Text(if (rewatch) t("Sakrij snimak", "Hide video") else t("Pogledaj ponovo", "Watch again"))
+        }
+        if (rewatch) {
+            YouTubeClipPlayer(videoId = videoId, startSec = exercise.startSec, endSec = exercise.endSec)
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    ChoiceList(exercise.options, state, viewModel)
 }
 
 @Composable

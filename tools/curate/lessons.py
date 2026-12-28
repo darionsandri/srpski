@@ -22,13 +22,25 @@ Video: "{title}" — channel: {channel} — topic: {topic}
 Captions (seconds):
 {captions}
 
-Pick 2 or 3 clips, each 6–20 seconds long, where the speech is clear, everyday and useful.
+First, pick ONE longer stretch of 60–180 seconds of continuous, clear speech for a "watch and answer" task,
+and write 4–5 comprehension questions about what is said in it. Each question needs "evidence": 3–12 words copied
+exactly from the captions inside that stretch that prove the answer.
+
+Then pick 2 or 3 clips, each 6–20 seconds long, where the speech is clear, everyday and useful.
 Avoid music-only parts, crosstalk, names lists and anything offensive.
 For each clip write exercises that only use words actually spoken in that clip's captions.
 
 Return ONLY a JSON object, no prose:
 {{
   "lessonTitle": "short Serbian title (max 50 chars, Latin script)",
+  "watch": {{
+    "startSec": 30.0, "endSec": 150.0,
+    "questions": [
+      {{"promptSr": "simple Serbian question", "promptEn": "same in English",
+        "options": ["4 short English answers"], "correctIndex": 0,
+        "evidence": "exact caption words that prove the answer"}}
+    ]
+  }},
   "clips": [
     {{
       "startSec": 12.0, "endSec": 24.5,
@@ -84,6 +96,8 @@ def validate(raw: dict, tr: Transcript, video: Video, lesson_prefix: str) -> tup
         nonlocal n
         n += 1
         return f"{lesson_prefix}_e{n:02d}"
+
+    exercises += _watch_and_answer(raw.get("watch") or {}, tr, video, nid, rejected)
 
     for clip in raw.get("clips", [])[:3]:
         try:
@@ -148,11 +162,47 @@ def validate(raw: dict, tr: Transcript, video: Video, lesson_prefix: str) -> tup
     return exercises, vocab, rejected
 
 
+WATCH_MIN, WATCH_MAX = 30, 200
+
+
+def _watch_and_answer(w: dict, tr: Transcript, video: Video, nid, rejected: list[str]) -> list[dict]:
+    """A videoWatch step over a 1–3 minute stretch, then the questions whose evidence
+    really appears in that stretch's captions. Needs at least 3 grounded questions."""
+    try:
+        start, end = float(w["startSec"]), float(w["endSec"])
+    except (KeyError, TypeError, ValueError):
+        rejected.append("no watch segment"); return []
+    if not 0 <= start < end or (video.duration_sec and end > video.duration_sec) \
+            or not WATCH_MIN <= end - start <= WATCH_MAX:
+        rejected.append(f"watch segment {start}-{end} invalid"); return []
+    spoken = clip_text(tr, start, end)
+    folded = f" {fold(spoken)} "
+    base = {"youtubeId": video.video_id, "startSec": int(start), "endSec": int(round(end + 0.5))}
+    questions = []
+    for q in w.get("questions", [])[:5]:
+        opts = [str(o).strip() for o in q.get("options", [])]
+        ci = q.get("correctIndex")
+        ev = fold(_latin(q.get("evidence", "")))
+        if not (len(opts) == 4 and len(set(opts)) == 4 and isinstance(ci, int) and 0 <= ci < 4):
+            rejected.append("bad watch question options"); continue
+        if len(ev.split()) < 3 or f" {ev} " not in folded:
+            rejected.append(f"watch question evidence not in captions: {q.get('evidence')!r}"); continue
+        ex = dict(base, type="videoQuestion", options=opts, correctIndex=ci,
+                  promptEn=str(q.get("promptEn", "")).strip() or "Question about the video")
+        if q.get("promptSr") and not has_cyrillic(_latin(q["promptSr"])):
+            ex["promptSr"] = _latin(q["promptSr"])
+        questions.append(ex)
+    if len(questions) < 3:
+        rejected.append("fewer than 3 grounded watch questions"); return []
+    watch = dict(base, id=nid(), type="videoWatch", transcriptSr=spoken[:1500])
+    return [watch] + [dict(q, id=nid()) for q in questions]
+
+
 def build_lesson(video: Video, tr: Transcript, topic: str, lesson_id: str, llm=call_claude) -> tuple[dict | None, list[dict], list[str]]:
     prompt = PROMPT.format(title=video.title, channel=video.channel, topic=topic, captions=format_captions(tr))
     raw = extract_json(llm(prompt))
     exercises, vocab, rejected = validate(raw, tr, video, lesson_id)
-    video_ex = [e for e in exercises if e["type"].startswith("video")]
+    video_ex = [e for e in exercises if e["type"].startswith("video") and e["type"] != "videoWatch"]
     if len(video_ex) < 2:
         return None, [], rejected + ["fewer than 2 valid video exercises"]
     title = _latin(raw.get("lessonTitle", "")) or video.title

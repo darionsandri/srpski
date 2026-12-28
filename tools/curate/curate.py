@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import youtube  # noqa: E402
 from lessons import build_lesson  # noqa: E402
-from packs import add_lessons, ensure_site, load_json  # noqa: E402
+from packs import add_lessons, ensure_site, load_json, remove_video  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -32,7 +32,23 @@ def main() -> int:
     ap.add_argument("--per-topic", type=int, default=3, help="new lessons to add per topic")
     ap.add_argument("--no-auto-captions", action="store_true", help="only use human-made captions")
     ap.add_argument("--dry-run", action="store_true", help="search and report, don't call Claude or write")
+    ap.add_argument("--video", help="make a lesson from this one YouTube link or id (uses the first of --topics)")
+    ap.add_argument("--remove", help="delete every lesson made from this YouTube link or id")
     args = ap.parse_args()
+
+    topic_map = json.loads((REPO / "app/src/main/assets/topics/topic_map.json").read_text("utf-8"))
+    labels = {t["id"]: t.get("labelSr") or t["label"] for t in topic_map["topics"]}
+    ensure_site(args.site)
+
+    if args.remove:
+        vid = youtube.parse_video_id(args.remove)
+        if not vid:
+            print(f"Not a YouTube link or id: {args.remove}"); return 2
+        changed = remove_video(args.site, vid)
+        print(f"Removed lessons for {vid} from: {', '.join(changed)}" if changed else f"No lesson uses {vid}")
+        return 0
+    if args.video:
+        return one_video(args, labels)
 
     yt_key = os.environ.get("YOUTUBE_API_KEY")
     if not yt_key:
@@ -41,11 +57,8 @@ def main() -> int:
         print("ANTHROPIC_API_KEY is not set"); return 2
 
     queries = json.loads((HERE / "topics.json").read_text("utf-8"))
-    topic_map = json.loads((REPO / "app/src/main/assets/topics/topic_map.json").read_text("utf-8"))
-    labels = {t["id"]: t.get("labelSr") or t["label"] for t in topic_map["topics"]}
     topics = list(labels) if args.topics == "all" else [t.strip() for t in args.topics.split(",") if t.strip()]
 
-    ensure_site(args.site)
     seen_path = args.site / "state" / "seen.json"
     seen: dict = load_json(seen_path, {})
     report = []
@@ -98,6 +111,41 @@ def main() -> int:
     if not args.dry_run:
         seen_path.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print("\n".join(report))
+    return 0
+
+
+def one_video(args, labels: dict) -> int:
+    """Builds a lesson from a single video you picked. Needs ANTHROPIC_API_KEY; YOUTUBE_API_KEY
+    is optional (adds the real title and length)."""
+    vid = youtube.parse_video_id(args.video)
+    topic = (args.topics or "").split(",")[0].strip()
+    if not vid:
+        print(f"Not a YouTube link or id: {args.video}"); return 2
+    if topic not in labels:
+        print(f"--topics must name one of: {', '.join(labels)}"); return 2
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set"); return 2
+    yt_key = os.environ.get("YOUTUBE_API_KEY")
+    found = youtube.details(yt_key, [vid]) if yt_key else []
+    if yt_key and not found:
+        print("That video can't be embedded in apps (or doesn't exist), so it can't become a lesson."); return 1
+    video = found[0] if found else youtube.Video(vid, vid, "", duration_sec=0)
+    tr = youtube.fetch_transcript(vid, allow_auto=not args.no_auto_captions)
+    if tr is None:
+        print("No Serbian captions found for this video (human or auto-generated)."); return 1
+    lesson_id = f"v_{topic}_{vid}".replace("-", "_")
+    lesson, vocab, rejected = build_lesson(video, tr, topic, lesson_id)
+    if lesson is None:
+        print("Couldn't build a reliable lesson:\n  " + "\n  ".join(rejected)); return 1
+    summary = add_lessons(args.site, topic, labels[topic], [lesson], vocab)
+    seen_path = args.site / "state" / "seen.json"
+    seen = load_json(seen_path, {}); seen[vid] = "ok (manual)"
+    seen_path.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    kinds = sorted({e["type"] for e in lesson["exercises"]})
+    print(f"+ {lesson['title']} — {len(lesson['exercises'])} exercises ({', '.join(kinds)}) "
+          f"in pack {summary['id']} v{summary['version']}")
+    if rejected:
+        print("  skipped: " + "; ".join(rejected))
     return 0
 
 

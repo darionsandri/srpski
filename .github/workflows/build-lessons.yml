@@ -1,0 +1,80 @@
+name: Build lessons
+
+# Researches a topic on the web with Claude, drafts a new unit in the app's lesson
+# format, validates it, and opens a pull request so you can review it before it ships.
+# Needs repository secret ANTHROPIC_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "core = next unit of the main path; topic = an interest lesson"
+        type: choice
+        options: [core, topic]
+        default: core
+      topic:
+        description: "For kind=topic: sport, food, music, travel, film, tech, news, history, science, humor, gaming, culture, business, art, lifestyle"
+        default: ""
+      focus:
+        description: "What the unit should teach, e.g. 'numbers 1-100 and prices' or 'ordering at a café'"
+        required: true
+      level:
+        description: "CEFR level"
+        type: choice
+        options: [A1, A2, B1]
+        default: A1
+      lessons:
+        description: "Number of lessons"
+        type: choice
+        options: ["2", "3", "4"]
+        default: "3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=0.40"
+
+      - name: Research and draft
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KIND: ${{ github.event.inputs.kind }}
+          TOPIC: ${{ github.event.inputs.topic }}
+          FOCUS: ${{ github.event.inputs.focus }}
+          LEVEL: ${{ github.event.inputs.level }}
+          LESSONS: ${{ github.event.inputs.lessons }}
+        run: |
+          args=(--kind "$KIND" --focus "$FOCUS" --level "$LEVEL" --lessons "$LESSONS")
+          [ "$KIND" = "topic" ] && args+=(--topic "$TOPIC")
+          python tools/lessons/build_lessons.py "${args[@]}" | tee out.txt
+          echo "unit=$(grep '^UNIT_ID=' out.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Open a pull request for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNIT: ${{ steps.draft.outputs.unit }}
+          FOCUS: ${{ github.event.inputs.focus }}
+        run: |
+          branch="lessons/${UNIT}-$(date +%s)"
+          git config user.name "srpski-lessons"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add app/src/main/assets/content docs/lesson-sources
+          git commit -m "Draft unit ${UNIT}: ${FOCUS}"
+          git push origin "$branch"
+          body="Drafted by the Build lessons workflow. Sources and the research brief: docs/lesson-sources/${UNIT}.md.
+
+          Before merging: read the Serbian in the new unit file, then merge, run Generate audio (only new phrases are generated), and run Android CI."
+          if ! gh pr create --base main --head "$branch" --title "New unit ${UNIT}: ${FOCUS}" --body "$body"; then
+            echo "::notice::Could not open the PR automatically (repo setting 'Allow GitHub Actions to create pull requests' is off)."
+            echo "::notice::Open it here: https://github.com/${{ github.repository }}/compare/main...${branch}?expand=1"
+          fi

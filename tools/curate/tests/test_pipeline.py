@@ -14,11 +14,34 @@ TR = Transcript("abc123XYZ_-", [
     Segment(9.0, 14.0, "Navijači su već na stadionu i atmosfera je odlična."),
     Segment(14.0, 20.0, "Trener kaže da je ekipa spremna za pobedu."),
     Segment(20.0, 26.0, "Utakmica počinje za deset minuta."),
+    Segment(26.0, 34.0, "Na stadionu je danas više od trideset hiljada ljudi."),
+    Segment(34.0, 42.0, "Domaći tim igra u crvenim dresovima, a gosti u belim."),
+    Segment(42.0, 50.0, "Vreme je lepo, sunčano i toplo za ovo doba godine."),
+    Segment(50.0, 60.0, "Posle utakmice razgovaraćemo sa trenerom i kapitenom."),
 ])
 VIDEO = Video("abc123XYZ_-", "Najava utakmice", "Sport kanal", duration_sec=600, audio_lang="sr")
 
+WATCH = {
+    "startSec": 26.0, "endSec": 60.0,
+    "questions": [
+        {"promptSr": "Koliko ljudi je na stadionu?", "promptEn": "How many people are at the stadium?",
+         "options": ["Over 30,000", "About 3,000", "Over 300,000", "Nobody"], "correctIndex": 0,
+         "evidence": "više od trideset hiljada ljudi"},
+        {"promptSr": "Kakve dresove nosi domaći tim?", "promptEn": "What kits does the home team wear?",
+         "options": ["Red", "White", "Blue", "Black"], "correctIndex": 0,
+         "evidence": "igra u crvenim dresovima"},
+        {"promptSr": "Kakvo je vreme?", "promptEn": "What's the weather like?",
+         "options": ["Sunny and warm", "Rainy", "Snowy", "Windy and cold"], "correctIndex": 0,
+         "evidence": "lepo, sunčano i toplo"},
+        {"promptSr": "Ko svira himnu?", "promptEn": "Who plays the anthem?",
+         "options": ["A band", "A choir", "A DJ", "Nobody"], "correctIndex": 0,
+         "evidence": "orkestar svira himnu"},  # not in captions -> dropped
+    ],
+}
+
 GOOD = {
     "lessonTitle": "Najava velike utakmice",
+    "watch": WATCH,
     "clips": [{
         "startSec": 4.0, "endSec": 14.0,
         "gist": {"promptSr": "O čemu se priča?", "promptEn": "What is it about?",
@@ -64,6 +87,46 @@ def test_build_lesson_keeps_only_grounded_exercises():
     assert all(e.get("youtubeId") == VIDEO.video_id for e in lesson["exercises"] if e["type"].startswith("video"))
 
 
+def test_watch_and_answer_keeps_only_grounded_questions():
+    lesson, _, rejected = build_lesson(VIDEO, TR, "sport", "v_sport_w", llm=lambda _: json.dumps(GOOD))
+    ex = lesson["exercises"]
+    assert ex[0]["type"] == "videoWatch" and ex[0]["startSec"] == 26 and "trideset hiljada" in ex[0]["transcriptSr"]
+    questions = [e for e in ex if e["type"] == "videoQuestion"]
+    assert len(questions) == 3 and all(q["youtubeId"] == VIDEO.video_id for q in questions)
+    assert any("evidence not in captions" in r for r in rejected)
+
+
+def test_watch_dropped_when_too_few_grounded_questions():
+    raw = json.loads(json.dumps(GOOD))
+    for q in raw["watch"]["questions"][:3]:
+        q["evidence"] = "made up words here"
+    lesson, _, rejected = build_lesson(VIDEO, TR, "sport", "v_sport_v", llm=lambda _: json.dumps(raw))
+    assert not any(e["type"] in ("videoWatch", "videoQuestion") for e in lesson["exercises"])
+    assert any("fewer than 3 grounded" in r for r in rejected)
+
+
+def test_parse_video_id():
+    from youtube import parse_video_id
+    vid = "dQw4w9WgXcQ"
+    for url in [vid, f"https://www.youtube.com/watch?v={vid}&t=42s", f"https://youtu.be/{vid}?si=x",
+                f"https://m.youtube.com/watch?feature=share&v={vid}", f"https://www.youtube.com/shorts/{vid}",
+                f"https://www.youtube.com/embed/{vid}"]:
+        assert parse_video_id(url) == vid, url
+    assert parse_video_id("https://example.com/video") is None
+
+
+def test_remove_video_republishes_pack(tmp_path):
+    from packs import remove_video
+    ensure_site(tmp_path)
+    lesson, vocab, _ = build_lesson(VIDEO, TR, "sport", "v_sport_r", llm=lambda _: json.dumps(GOOD))
+    add_lessons(tmp_path, "sport", "Sport", [lesson], vocab, raw_base="https://x/content")
+    assert remove_video(tmp_path, VIDEO.video_id) == ["yt-sport"]
+    unit = json.loads((tmp_path / "packs/yt-sport/unit.json").read_text())
+    index = json.loads((tmp_path / "packs/index.json").read_text())
+    assert unit["lessons"] == [] and index["packs"][0]["version"] == 2
+    assert remove_video(tmp_path, VIDEO.video_id) == []
+
+
 def test_cyrillic_model_output_is_transliterated():
     cyr = json.loads(json.dumps(GOOD))
     cyr["clips"][0]["dictation"]["phraseSr"] = "веома важну утакмицу"
@@ -75,6 +138,7 @@ def test_clip_outside_video_rejected():
     bad = json.loads(json.dumps(GOOD))
     for c in bad["clips"]:
         c["startSec"], c["endSec"] = 900, 910
+    bad["watch"]["startSec"], bad["watch"]["endSec"] = 900, 990
     lesson, _, rejected = build_lesson(VIDEO, TR, "sport", "v_sport_z", llm=lambda _: json.dumps(bad))
     assert lesson is None and any("outside video" in r for r in rejected)
 
@@ -97,3 +161,22 @@ def test_pack_build_and_version_bump(tmp_path):
     assert manifest["units"][0]["lessons"] == ["v_sport_b", "v_sport_a"]  # newest first
     assert {v["id"] for v in unit["vocab"]} == {r for l in unit["lessons"] for e in l["exercises"] for r in e.get("vocabRefs", [])}
     assert index["packs"][0]["url"] == "https://x/content/packs/yt-sport/manifest.json"
+
+
+def test_one_video_end_to_end(tmp_path, monkeypatch):
+    import argparse
+    import curate
+    import youtube as yt
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    monkeypatch.setattr(yt, "fetch_transcript", lambda vid, allow_auto=True: TR)
+    monkeypatch.setattr(curate, "build_lesson",
+                        lambda v, tr, topic, lid: build_lesson(v, tr, topic, lid, llm=lambda _: json.dumps(GOOD)))
+    ensure_site(tmp_path)
+    args = argparse.Namespace(site=tmp_path, topics="sport", video="https://youtu.be/abc123XYZ_-",
+                              no_auto_captions=False)
+    labels = {"sport": "Sport"}
+    assert curate.one_video(args, labels) == 0
+    unit = json.loads((tmp_path / "packs/yt-sport/unit.json").read_text())
+    assert unit["lessons"][0]["id"] == "v_sport_abc123XYZ__"
+    assert unit["lessons"][0]["exercises"][0]["type"] == "videoWatch"
