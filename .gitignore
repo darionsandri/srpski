@@ -49,3 +49,5 @@ Thumbs.db
 
 # Local secrets (e.g. written by `elevenlabs onboard`)
 /.env
+
+__pycache__/
