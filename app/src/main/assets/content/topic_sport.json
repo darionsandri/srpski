@@ -1,0 +1,385 @@
+{
+  "unitId": "t_sport",
+  "vocab": [
+    {
+      "id": "voc_s_fudbal",
+      "sr": "fudbal",
+      "en": [
+        "football",
+        "soccer"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_kosarka",
+      "sr": "košarka",
+      "en": [
+        "basketball"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_utakmica",
+      "sr": "utakmica",
+      "en": [
+        "match",
+        "game"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_tim",
+      "sr": "tim",
+      "en": [
+        "team"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_gol",
+      "sr": "gol",
+      "en": [
+        "goal"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_igrac",
+      "sr": "igrač",
+      "en": [
+        "player"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_trener",
+      "sr": "trener",
+      "en": [
+        "coach"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_pobeda",
+      "sr": "pobeda",
+      "en": [
+        "win",
+        "victory"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_navijam",
+      "sr": "navijam za",
+      "en": [
+        "i support",
+        "i root for"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_igram",
+      "sr": "igram",
+      "en": [
+        "i play"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_stadion",
+      "sr": "stadion",
+      "en": [
+        "stadium"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_rezultat",
+      "sr": "rezultat",
+      "en": [
+        "score",
+        "result"
+      ],
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "voc_s_gledam",
+      "sr": "gledam",
+      "en": [
+        "i watch"
+      ],
+      "tags": [
+        "sport"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_sport_l1",
+      "title": "Utakmica",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "football",
+            "basketball",
+            "tennis",
+            "volleyball"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_fudbal"
+          ],
+          "promptSr": "fudbal",
+          "id": "t_sport_l1_e01"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "košarka",
+            "fudbal",
+            "odbojka",
+            "tenis"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_kosarka"
+          ],
+          "promptEn": "basketball",
+          "id": "t_sport_l1_e02"
+        },
+        {
+          "type": "typing",
+          "promptEn": "match",
+          "accepted": [
+            "utakmica"
+          ],
+          "vocabRefs": [
+            "voc_s_utakmica"
+          ],
+          "id": "t_sport_l1_e03"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I play football.",
+          "tiles": [
+            "igram",
+            "fudbal",
+            "košarku",
+            "gledam"
+          ],
+          "accepted": [
+            "igram fudbal"
+          ],
+          "vocabRefs": [
+            "voc_s_igram",
+            "voc_s_fudbal"
+          ],
+          "id": "t_sport_l1_e04"
+        },
+        {
+          "type": "listening",
+          "audioText": "gol",
+          "accepted": [
+            "gol"
+          ],
+          "vocabRefs": [
+            "voc_s_gol"
+          ],
+          "id": "t_sport_l1_e05"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Igram ___. (I play basketball.)",
+          "options": [
+            "košarku",
+            "košarka",
+            "košarke"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_igram",
+            "voc_s_kosarka"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_sport_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "player",
+            "coach",
+            "fan",
+            "referee"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_igrac"
+          ],
+          "promptSr": "igrač",
+          "id": "t_sport_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "coach",
+          "accepted": [
+            "trener"
+          ],
+          "vocabRefs": [
+            "voc_s_trener"
+          ],
+          "id": "t_sport_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_sport_l2",
+      "title": "Navijanje",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "win",
+            "loss",
+            "draw",
+            "goal"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_pobeda"
+          ],
+          "promptSr": "pobeda",
+          "id": "t_sport_l2_e01"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I support the team.",
+          "tiles": [
+            "navijam",
+            "za",
+            "tim",
+            "igram"
+          ],
+          "accepted": [
+            "navijam za tim"
+          ],
+          "vocabRefs": [
+            "voc_s_navijam",
+            "voc_s_tim"
+          ],
+          "id": "t_sport_l2_e02"
+        },
+        {
+          "type": "typing",
+          "promptEn": "stadium",
+          "accepted": [
+            "stadion"
+          ],
+          "vocabRefs": [
+            "voc_s_stadion"
+          ],
+          "id": "t_sport_l2_e03"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "rezultat",
+            "gol",
+            "tim",
+            "trener"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_rezultat"
+          ],
+          "promptEn": "score",
+          "id": "t_sport_l2_e04"
+        },
+        {
+          "type": "listening",
+          "audioText": "gledam utakmicu",
+          "accepted": [
+            "gledam utakmicu"
+          ],
+          "vocabRefs": [
+            "voc_s_gledam",
+            "voc_s_utakmica"
+          ],
+          "id": "t_sport_l2_e05"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Gledam ___. (I'm watching the match.)",
+          "options": [
+            "utakmicu",
+            "utakmica",
+            "utakmice"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_s_gledam",
+            "voc_s_utakmica"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_sport_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "The team is good.",
+          "tiles": [
+            "tim",
+            "je",
+            "dobar",
+            "dobra"
+          ],
+          "accepted": [
+            "tim je dobar"
+          ],
+          "vocabRefs": [
+            "voc_s_tim"
+          ],
+          "id": "t_sport_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "goal",
+          "accepted": [
+            "gol"
+          ],
+          "vocabRefs": [
+            "voc_s_gol"
+          ],
+          "id": "t_sport_l2_e08"
+        }
+      ]
+    }
+  ]
+}

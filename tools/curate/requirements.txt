@@ -1,0 +1,4 @@
+anthropic>=0.40
+requests>=2.31
+youtube-transcript-api>=1.2,<2
+pytest>=8

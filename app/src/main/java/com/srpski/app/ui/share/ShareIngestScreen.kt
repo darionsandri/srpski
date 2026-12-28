@@ -1,6 +1,7 @@
 package com.srpski.app.ui.share
 
 import androidx.compose.foundation.layout.Arrangement
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,7 +54,7 @@ fun ShareIngestScreen(
 private fun WorkingCard() {
     CircularProgressIndicator()
     Spacer(Modifier.height(16.dp))
-    Text("Adding to your library…")
+    Text(t("Dodajem u tvoju biblioteku…", "Adding to your library…"))
 }
 
 @Composable
@@ -66,9 +67,9 @@ private fun ReadyCard(medium: SharedMedium, topicIds: List<String>, onExit: () -
         Column(Modifier.padding(20.dp)) {
             Text(
                 when (medium.kind) {
-                    SharedMedium.KIND_YOUTUBE -> "YouTube clip added"
-                    SharedMedium.KIND_ARTICLE -> "Article saved"
-                    else -> "Text saved"
+                    SharedMedium.KIND_YOUTUBE -> t("YouTube snimak je dodat", "YouTube clip added")
+                    SharedMedium.KIND_ARTICLE -> t("Članak je sačuvan", "Article saved")
+                    else -> t("Tekst je sačuvan", "Text saved")
                 },
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
@@ -84,7 +85,7 @@ private fun ReadyCard(medium: SharedMedium, topicIds: List<String>, onExit: () -
             }
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onExit) { Text("Save for later") }
+                Button(onClick = onExit) { Text(t("Sačuvaj za kasnije", "Save for later")) }
             }
         }
     }
@@ -92,9 +93,9 @@ private fun ReadyCard(medium: SharedMedium, topicIds: List<String>, onExit: () -
 
 @Composable
 private fun FailedCard(reason: String, onExit: () -> Unit) {
-    Text("Couldn't add", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    Text(t("Dodavanje nije uspelo", "Couldn't add"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     Spacer(Modifier.height(8.dp))
     Text(reason)
     Spacer(Modifier.height(20.dp))
-    OutlinedButton(onClick = onExit) { Text("Close") }
+    OutlinedButton(onClick = onExit) { Text(t("Zatvori", "Close")) }
 }

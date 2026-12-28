@@ -14,6 +14,11 @@ import com.srpski.app.data.media.TopicClassifier
 import com.srpski.app.data.media.YouTubeApi
 import com.srpski.app.data.model.TopicMap
 import com.srpski.app.platform.Tts
+import com.srpski.app.platform.VoiceOption
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import com.srpski.app.work.PackCheckWorker
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -86,12 +91,35 @@ class SrpskiApp : Application() {
         )
 
         PackCheckWorker.schedule(this)
+
+        // Keep the speech engine on the voice chosen in Settings.
+        appScope.launch {
+            userPrefs.audioVoice.collect { tts.choice = VoiceOption.fromId(it) }
+        }
     }
+
+    /** Process-lifetime scope for app-wide observers. */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private fun loadTopicMap(): TopicMap {
         val text = assets.open("topics/topic_map.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
         return Json { ignoreUnknownKeys = true }.decodeFromString(TopicMap.serializer(), text)
     }
+
+    /** Set once per process so the home screen only auto-fetches lessons on the first open. */
+    @Volatile var autoInstallAttempted = false
+
+    /** The user's strongest interests: top [n] by weight, ignoring the floor value. */
+    suspend fun topInterestIds(n: Int = 4): List<String> =
+        interests.snapshot().entries
+            .filter { it.value > com.srpski.app.domain.InterestUpdater.MIN_WEIGHT }
+            .sortedByDescending { it.value }
+            .take(n)
+            .map { it.key }
+
+    /** Downloads topic/video packs for the user's interests. Returns how many were installed. */
+    suspend fun autoInstallMatchingPacks(): Int =
+        runCatching { contentSync.autoInstallForTopics(topInterestIds()).size }.getOrDefault(0)
 
     val prefs get() = getSharedPreferences("settings", Context.MODE_PRIVATE)
 

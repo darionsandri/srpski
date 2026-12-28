@@ -1,6 +1,8 @@
 package com.srpski.app.ui.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.verticalScroll
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -36,18 +38,21 @@ fun OnboardingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .verticalScroll(androidx.compose.foundation.rememberScrollState())
+            .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.Top
     ) {
         Text(
-            "What are you into?",
+            t("Šta te zanima?", "What are you into?"),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Pick at least $MIN_ONBOARDING_TOPICS. We'll surface real Serbian clips " +
-                "and articles that match — nothing leaves your phone.",
+            t(
+                "Izaberi bar $MIN_ONBOARDING_TOPICS. Dobićeš lekcije i prave srpske snimke o tim temama.",
+                "Pick at least $MIN_ONBOARDING_TOPICS. You'll get lessons and real Serbian clips on those topics."
+            ),
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(24.dp))
@@ -62,13 +67,13 @@ fun OnboardingScreen(
                     onClick = {
                         picked = if (selected) picked - topic.id else picked + topic.id
                     },
-                    label = { Text(topic.label) }
+                    label = { Text(t(topic.labelSr ?: topic.label, topic.label)) }
                 )
             }
         }
         Spacer(Modifier.height(24.dp))
         Text(
-            "${picked.size}/$MIN_ONBOARDING_TOPICS selected",
+            t("Izabrano ${picked.size}/$MIN_ONBOARDING_TOPICS", "${picked.size}/$MIN_ONBOARDING_TOPICS selected"),
             style = MaterialTheme.typography.labelMedium
         )
         Spacer(Modifier.height(12.dp))
@@ -76,6 +81,6 @@ fun OnboardingScreen(
             enabled = picked.size >= MIN_ONBOARDING_TOPICS,
             onClick = { onFinish(picked) },
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Start learning") }
+        ) { Text(t("Počni da učiš", "Start learning")) }
     }
 }

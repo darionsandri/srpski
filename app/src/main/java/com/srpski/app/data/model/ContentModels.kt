@@ -16,8 +16,20 @@ data class UnitDef(
     val cefr: String,
     val description: String = "",
     val requiresUnit: String? = null,
-    val lessons: List<String>
-)
+    val lessons: List<String>,
+    /** "core" (the main path), "topic" (interest-subject lessons) or "video" (YouTube lessons). */
+    val kind: String = KIND_CORE,
+    /** Topic ids from assets/topics/topic_map.json; used to rank topic/video units by interest. */
+    val topics: List<String> = emptyList(),
+    /** Bundled asset path under content/. Defaults to unitNN.json derived from the id. */
+    val file: String? = null
+) {
+    companion object {
+        const val KIND_CORE = "core"
+        const val KIND_TOPIC = "topic"
+        const val KIND_VIDEO = "video"
+    }
+}
 
 @Serializable
 data class UnitContentFile(
@@ -50,7 +62,9 @@ data class LessonDef(
  * typing:         promptEn, accepted
  * listening:      audioText, accepted
  * fillBlank:      sentence, options, correctIndex
- * videoTranslate: (Phase M6) youtubeId, startSec, endSec, transcriptSr, accepted
+ * videoTranslate: youtubeId, startSec, endSec, transcriptSr, accepted (type what you hear, in Serbian)
+ * videoGist:      youtubeId, startSec, endSec, promptEn, options, correctIndex
+ * videoCloze:     youtubeId, startSec, endSec, transcriptSr (with ___), accepted
  */
 @Serializable
 data class ExerciseDef(

@@ -1,6 +1,7 @@
 package com.srpski.app.ui.achievements
 
 import androidx.compose.foundation.layout.Arrangement
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,22 +44,15 @@ fun AchievementsScreen(app: SrpskiApp, onExit: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Trophies", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            OutlinedButton(onClick = onExit) { Text("Done") }
-        }
+        com.srpski.app.ui.components.ScreenHeader(t("Trofeji", "Trophies"), onBack = onExit)
         Spacer(Modifier.height(16.dp))
         val current = stats
         if (current == null) {
-            Text("Loading…")
+            Text(t("Učitavam…", "Loading…"))
             return@Column
         }
         val progress = Achievements.evaluate(current)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 88.dp)) {
             items(progress) { p -> AchievementCard(p) }
         }
     }
@@ -70,16 +64,16 @@ private fun AchievementCard(p: Achievements.Progress) {
         Column(Modifier.padding(16.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    p.definition.title,
+                    t(p.definition.titleSr, p.definition.title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    if (p.unlocked) "Unlocked" else "${p.current}/${p.definition.threshold}",
+                    if (p.unlocked) t("Otključano", "Unlocked") else "${p.current}/${p.definition.threshold}",
                     style = MaterialTheme.typography.labelMedium
                 )
             }
-            Text(p.definition.description, style = MaterialTheme.typography.bodyMedium)
+            Text(t(p.definition.descriptionSr, p.definition.description), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(
                 progress = { p.fraction },

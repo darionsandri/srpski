@@ -1,0 +1,67 @@
+name: Curate video lessons
+
+# Finds new Serbian YouTube videos for each interest topic, turns them into
+# lessons with Claude, and publishes packs to the `content` branch, which the
+# app reads from raw.githubusercontent.com and auto-installs by interest.
+#
+# Needs repository secrets: YOUTUBE_API_KEY, ANTHROPIC_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Comma-separated topic ids, or 'all'"
+        default: "sport,food,music,travel,film,tech"
+      per_topic:
+        description: "New lessons per topic"
+        default: "3"
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 09:17 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: curate
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out content branch (create it if missing)
+        run: |
+          if git ls-remote --exit-code --heads origin content >/dev/null; then
+            git clone --depth 1 --branch content "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+          else
+            mkdir site && cd site && git init -b content
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r tools/curate/requirements.txt
+
+      - name: Curate
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python tools/curate/curate.py --site site \
+            --topics "${{ github.event.inputs.topics || 'sport,food,music,travel,film,tech' }}" \
+            --per-topic "${{ github.event.inputs.per_topic || '3' }}"
+
+      - name: Publish
+        working-directory: site
+        run: |
+          git config user.name "srpski-curator"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Curated video lessons $(date -u +%Y-%m-%d)"
+          git push origin content

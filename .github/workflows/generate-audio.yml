@@ -1,0 +1,63 @@
+name: Generate audio
+
+# Renders every Serbian phrase in the app with the chosen voice provider and
+# commits the clips to app/src/main/assets/audio/<provider>/ on the branch you
+# run it on. Only providers whose secrets are set will work:
+#   ElevenLabs: ELEVENLABS_API_KEY
+#   Google:     GOOGLE_TTS_API_KEY
+#   Azure:      AZURE_SPEECH_KEY and AZURE_SPEECH_REGION
+# Already-generated clips are skipped, so re-runs only pay for new phrases.
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Voice provider"
+        type: choice
+        options: [elevenlabs, google, azure, all-configured]
+        default: elevenlabs
+      limit:
+        description: "Only the first N new phrases (0 = all). Try 10 to audition a voice."
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-audio-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          PROVIDER: ${{ github.event.inputs.provider }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          run() { python tools/audio/generate_audio.py --provider "$1" --limit "${LIMIT:-0}" --yes; }
+          if [ "$PROVIDER" != "all-configured" ]; then run "$PROVIDER"; exit $?; fi
+          [ -n "$ELEVENLABS_API_KEY" ] && run elevenlabs
+          [ -n "$GOOGLE_TTS_API_KEY" ] && run google
+          [ -n "$AZURE_SPEECH_KEY" ] && [ -n "$AZURE_SPEECH_REGION" ] && run azure
+          true
+
+      - name: Commit clips
+        run: |
+          git config user.name "srpski-audio"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/src/main/assets/audio
+          if git diff --cached --quiet; then echo "No new clips"; exit 0; fi
+          git commit -m "Audio clips: ${{ github.event.inputs.provider }}"
+          git push origin HEAD:${{ github.ref_name }}

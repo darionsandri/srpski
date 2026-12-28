@@ -9,11 +9,12 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.srpski.app.SrpskiApp
+import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
 /**
- * Daily check for new content packs. Silent when nothing changed;
- * a follow-up (M9) hooks a local notification when an update is available.
+ * Daily check for new content packs. When "Auto-add lessons for my interests"
+ * is on (default), installs new/updated packs tagged with the user's top topics.
  */
 class PackCheckWorker(
     ctx: Context,
@@ -23,7 +24,11 @@ class PackCheckWorker(
     override suspend fun doWork(): Result {
         val app = applicationContext as? SrpskiApp ?: return Result.success()
         return runCatching {
-            app.contentSync.refreshIndex()
+            if (app.userPrefs.autoInstallForInterests.first()) {
+                app.autoInstallMatchingPacks()
+            } else {
+                app.contentSync.refreshIndex()
+            }
             Result.success()
         }.getOrElse { Result.retry() }
     }

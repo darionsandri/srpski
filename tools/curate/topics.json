@@ -1,0 +1,18 @@
+{
+  "_comment": "Serbian YouTube search queries per topic id (ids match app/src/main/assets/topics/topic_map.json).",
+  "sport":     ["fudbal analiza utakmice", "košarka intervju posle utakmice"],
+  "food":      ["recept kuvanje na srpskom", "domaća kuhinja recept"],
+  "music":     ["intervju pevač srpski", "kako je nastala pesma"],
+  "travel":    ["putovanje Srbija vlog", "šta videti u Beogradu"],
+  "film":      ["intervju glumac srpska serija", "srpski film razgovor"],
+  "tech":      ["recenzija telefona srpski", "tehnologija objašnjenje srpski"],
+  "news":      ["vesti dana", "jutarnji program razgovor"],
+  "history":   ["istorija Srbije dokumentarac", "srednjovekovna Srbija"],
+  "science":   ["nauka objašnjenje srpski", "kako radi popularna nauka"],
+  "humor":     ["stand up komedija srpski", "skeč komedija"],
+  "gaming":    ["gejming srpski", "igrice recenzija srpski"],
+  "culture":   ["srpski običaji tradicija", "slava običaji"],
+  "business":  ["biznis intervju srpski", "preduzetnik priča srpski"],
+  "art":       ["izložba umetnost Beograd", "slikar intervju"],
+  "lifestyle": ["vlog dan u Beogradu", "zdrav život saveti srpski"]
+}

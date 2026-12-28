@@ -1,6 +1,7 @@
 package com.srpski.app.ui.packs
 
 import androidx.compose.foundation.layout.Arrangement
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,17 +44,10 @@ fun PacksScreen(app: SrpskiApp, onExit: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Content packs", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            OutlinedButton(onClick = onExit) { Text("Done") }
-        }
+        com.srpski.app.ui.components.ScreenHeader(t("Paketi lekcija", "Lesson packs"), onBack = onExit)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Optional lesson bundles hosted on the Srpski content site. Nothing here is required to learn.",
+            t("Dodatne lekcije za preuzimanje — tematske i video lekcije. Nisu obavezne za učenje.", "Optional downloadable lessons — topic and video lessons. Nothing here is required to learn."),
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(16.dp))
@@ -61,9 +55,9 @@ fun PacksScreen(app: SrpskiApp, onExit: () -> Unit) {
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         val list = available
         when {
-            list == null -> Text("Checking…")
-            list.isEmpty() -> Text("No packs available yet.")
-            else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            list == null -> Text(t("Proveravam…", "Checking…"))
+            list.isEmpty() -> Text(t("Još nema dostupnih paketa.", "No packs available yet."))
+            else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 88.dp)) {
                 items(list) { entry ->
                     PackCard(entry, busy) { action ->
                         busy = true; error = null
@@ -101,14 +95,14 @@ private fun PackCard(entry: ContentSync.AvailablePack, busy: Boolean, onAction: 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val installed = entry.installedVersion
                 if (installed == null) {
-                    Button(enabled = !busy, onClick = { onAction(PackAction.Install) }) { Text("Install") }
+                    Button(enabled = !busy, onClick = { onAction(PackAction.Install) }) { Text(t("Instaliraj", "Install")) }
                 } else {
                     if (installed < entry.summary.version) {
-                        Button(enabled = !busy, onClick = { onAction(PackAction.Install) }) { Text("Update") }
+                        Button(enabled = !busy, onClick = { onAction(PackAction.Install) }) { Text(t("Ažuriraj", "Update")) }
                     } else {
-                        Text("Installed", style = MaterialTheme.typography.labelMedium)
+                        Text(t("Instalirano", "Installed"), style = MaterialTheme.typography.labelMedium)
                     }
-                    OutlinedButton(enabled = !busy, onClick = { onAction(PackAction.Uninstall) }) { Text("Remove") }
+                    OutlinedButton(enabled = !busy, onClick = { onAction(PackAction.Uninstall) }) { Text(t("Ukloni", "Remove")) }
                 }
             }
         }
