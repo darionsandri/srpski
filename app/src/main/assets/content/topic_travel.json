@@ -1,0 +1,404 @@
+{
+  "unitId": "t_travel",
+  "vocab": [
+    {
+      "id": "voc_p_aerodrom",
+      "sr": "aerodrom",
+      "en": [
+        "airport"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_voz",
+      "sr": "voz",
+      "en": [
+        "train"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_autobus",
+      "sr": "autobus",
+      "en": [
+        "bus"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_stanica",
+      "sr": "stanica",
+      "en": [
+        "station",
+        "stop"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_karta",
+      "sr": "karta",
+      "en": [
+        "ticket",
+        "map"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_soba",
+      "sr": "soba",
+      "en": [
+        "room"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_pasos",
+      "sr": "pasoš",
+      "en": [
+        "passport"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_levo",
+      "sr": "levo",
+      "en": [
+        "left",
+        "on the left"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_desno",
+      "sr": "desno",
+      "en": [
+        "right",
+        "on the right"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_pravo",
+      "sr": "pravo",
+      "en": [
+        "straight",
+        "straight ahead"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_daleko",
+      "sr": "daleko",
+      "en": [
+        "far"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_blizu",
+      "sr": "blizu",
+      "en": [
+        "near",
+        "close"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_more",
+      "sr": "more",
+      "en": [
+        "sea"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_planina",
+      "sr": "planina",
+      "en": [
+        "mountain"
+      ],
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "voc_p_hotel",
+      "sr": "hotel",
+      "en": [
+        "hotel"
+      ],
+      "tags": [
+        "travel"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_travel_l1",
+      "title": "Na stanici",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "ticket",
+            "passport",
+            "station",
+            "train"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_karta"
+          ],
+          "promptSr": "karta",
+          "id": "t_travel_l1_e01"
+        },
+        {
+          "type": "typing",
+          "promptEn": "train",
+          "accepted": [
+            "voz"
+          ],
+          "vocabRefs": [
+            "voc_p_voz"
+          ],
+          "id": "t_travel_l1_e02"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "One ticket, please.",
+          "tiles": [
+            "jednu",
+            "kartu",
+            "molim",
+            "karta",
+            "jedna"
+          ],
+          "accepted": [
+            "jednu kartu molim"
+          ],
+          "vocabRefs": [
+            "voc_p_karta"
+          ],
+          "id": "t_travel_l1_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Gde je ___? (Where is the station?)",
+          "options": [
+            "stanica",
+            "stanicu",
+            "stanice"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_stanica"
+          ],
+          "grammarRefs": [
+            "gr_nominative"
+          ],
+          "id": "t_travel_l1_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "aerodrom",
+            "stanica",
+            "hotel",
+            "luka"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_aerodrom"
+          ],
+          "promptEn": "airport",
+          "id": "t_travel_l1_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "autobus",
+          "accepted": [
+            "autobus"
+          ],
+          "vocabRefs": [
+            "voc_p_autobus"
+          ],
+          "id": "t_travel_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "passport",
+            "ticket",
+            "suitcase",
+            "wallet"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_pasos"
+          ],
+          "promptSr": "pasoš",
+          "id": "t_travel_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "bus",
+          "accepted": [
+            "autobus"
+          ],
+          "vocabRefs": [
+            "voc_p_autobus"
+          ],
+          "id": "t_travel_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_travel_l2",
+      "title": "Gde je hotel?",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "left",
+            "right",
+            "straight",
+            "back"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_levo"
+          ],
+          "promptSr": "levo",
+          "id": "t_travel_l2_e01"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "desno",
+            "levo",
+            "pravo",
+            "nazad"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_desno"
+          ],
+          "promptEn": "right (direction)",
+          "id": "t_travel_l2_e02"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "The hotel is near.",
+          "tiles": [
+            "hotel",
+            "je",
+            "blizu",
+            "daleko"
+          ],
+          "accepted": [
+            "hotel je blizu"
+          ],
+          "vocabRefs": [
+            "voc_p_hotel",
+            "voc_p_blizu"
+          ],
+          "id": "t_travel_l2_e03"
+        },
+        {
+          "type": "typing",
+          "promptEn": "straight ahead",
+          "accepted": [
+            "pravo"
+          ],
+          "vocabRefs": [
+            "voc_p_pravo"
+          ],
+          "id": "t_travel_l2_e04"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Idem na ___. (I'm going to the sea.)",
+          "options": [
+            "more",
+            "mora",
+            "moru"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_p_more"
+          ],
+          "grammarRefs": [
+            "gr_acc_neuter"
+          ],
+          "id": "t_travel_l2_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "soba je velika",
+          "accepted": [
+            "soba je velika"
+          ],
+          "vocabRefs": [
+            "voc_p_soba"
+          ],
+          "id": "t_travel_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "Is it far?",
+          "tiles": [
+            "da",
+            "li",
+            "je",
+            "daleko",
+            "blizu"
+          ],
+          "accepted": [
+            "da li je daleko"
+          ],
+          "vocabRefs": [
+            "voc_p_daleko"
+          ],
+          "id": "t_travel_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "mountain",
+          "accepted": [
+            "planina"
+          ],
+          "vocabRefs": [
+            "voc_p_planina"
+          ],
+          "id": "t_travel_l2_e08"
+        }
+      ]
+    }
+  ]
+}

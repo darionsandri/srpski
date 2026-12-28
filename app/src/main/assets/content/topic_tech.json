@@ -1,0 +1,369 @@
+{
+  "unitId": "t_tech",
+  "vocab": [
+    {
+      "id": "voc_te_telefon",
+      "sr": "telefon",
+      "en": [
+        "phone"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_racunar",
+      "sr": "računar",
+      "en": [
+        "computer"
+      ],
+      "notes": "also: kompjuter",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_poruka",
+      "sr": "poruka",
+      "en": [
+        "message"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_lozinka",
+      "sr": "lozinka",
+      "en": [
+        "password"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_aplikacija",
+      "sr": "aplikacija",
+      "en": [
+        "app",
+        "application"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_ekran",
+      "sr": "ekran",
+      "en": [
+        "screen"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_punjac",
+      "sr": "punjač",
+      "en": [
+        "charger"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_saljem",
+      "sr": "šaljem",
+      "en": [
+        "i send",
+        "i'm sending"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_pisem",
+      "sr": "pišem",
+      "en": [
+        "i write",
+        "i'm writing"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_ne_radi",
+      "sr": "ne radi",
+      "en": [
+        "it doesn't work",
+        "doesn't work"
+      ],
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "voc_te_internet",
+      "sr": "internet",
+      "en": [
+        "internet"
+      ],
+      "tags": [
+        "tech"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_tech_l1",
+      "title": "Telefon",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "message",
+            "password",
+            "screen",
+            "charger"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_poruka"
+          ],
+          "promptSr": "poruka",
+          "id": "t_tech_l1_e01"
+        },
+        {
+          "type": "typing",
+          "promptEn": "computer",
+          "accepted": [
+            "računar",
+            "kompjuter"
+          ],
+          "vocabRefs": [
+            "voc_te_racunar"
+          ],
+          "id": "t_tech_l1_e02"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I'm sending a message.",
+          "tiles": [
+            "šaljem",
+            "poruku",
+            "poruka",
+            "pišem"
+          ],
+          "accepted": [
+            "šaljem poruku"
+          ],
+          "vocabRefs": [
+            "voc_te_saljem",
+            "voc_te_poruka"
+          ],
+          "id": "t_tech_l1_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Pišem ___. (I'm writing a message.)",
+          "options": [
+            "poruku",
+            "poruka",
+            "poruke"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_pisem",
+            "voc_te_poruka"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_tech_l1_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "lozinka",
+            "poruka",
+            "ekran",
+            "mreža"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_lozinka"
+          ],
+          "promptEn": "password",
+          "id": "t_tech_l1_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "telefon ne radi",
+          "accepted": [
+            "telefon ne radi"
+          ],
+          "vocabRefs": [
+            "voc_te_telefon",
+            "voc_te_ne_radi"
+          ],
+          "id": "t_tech_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "charger",
+            "cable",
+            "battery",
+            "screen"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_punjac"
+          ],
+          "promptSr": "punjač",
+          "id": "t_tech_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "app",
+          "accepted": [
+            "aplikacija"
+          ],
+          "vocabRefs": [
+            "voc_te_aplikacija"
+          ],
+          "id": "t_tech_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_tech_l2",
+      "title": "Ne radi!",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "ne radi",
+            "radi",
+            "ne znam",
+            "ne razumem"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_ne_radi"
+          ],
+          "promptEn": "it doesn't work",
+          "id": "t_tech_l2_e01"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "The internet doesn't work.",
+          "tiles": [
+            "internet",
+            "ne",
+            "radi",
+            "telefon"
+          ],
+          "accepted": [
+            "internet ne radi"
+          ],
+          "vocabRefs": [
+            "voc_te_internet",
+            "voc_te_ne_radi"
+          ],
+          "id": "t_tech_l2_e02"
+        },
+        {
+          "type": "typing",
+          "promptEn": "screen",
+          "accepted": [
+            "ekran"
+          ],
+          "vocabRefs": [
+            "voc_te_ekran"
+          ],
+          "id": "t_tech_l2_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Imaš li ___? (Do you have a charger?)",
+          "options": [
+            "punjač",
+            "punjača",
+            "punjaču"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_punjac"
+          ],
+          "grammarRefs": [
+            "gr_acc_masc_inanimate"
+          ],
+          "id": "t_tech_l2_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "password",
+            "username",
+            "account",
+            "code"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_te_lozinka"
+          ],
+          "promptSr": "lozinka",
+          "id": "t_tech_l2_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "šaljem ti poruku",
+          "accepted": [
+            "šaljem ti poruku"
+          ],
+          "vocabRefs": [
+            "voc_te_saljem",
+            "voc_te_poruka"
+          ],
+          "id": "t_tech_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "What is the Wi-Fi password?",
+          "tiles": [
+            "koja",
+            "je",
+            "lozinka",
+            "za",
+            "internet",
+            "koji"
+          ],
+          "accepted": [
+            "koja je lozinka za internet"
+          ],
+          "vocabRefs": [
+            "voc_te_lozinka",
+            "voc_te_internet"
+          ],
+          "id": "t_tech_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "phone",
+          "accepted": [
+            "telefon"
+          ],
+          "vocabRefs": [
+            "voc_te_telefon"
+          ],
+          "id": "t_tech_l2_e08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "unitId": "t_music",
+  "vocab": [
+    {
+      "id": "voc_m_pesma",
+      "sr": "pesma",
+      "en": [
+        "song"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_pevac",
+      "sr": "pevač",
+      "en": [
+        "singer"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_pevacica",
+      "sr": "pevačica",
+      "en": [
+        "singer (woman)",
+        "female singer"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_gitara",
+      "sr": "gitara",
+      "en": [
+        "guitar"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_koncert",
+      "sr": "koncert",
+      "en": [
+        "concert"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_slusam",
+      "sr": "slušam",
+      "en": [
+        "i listen",
+        "i'm listening"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_pevam",
+      "sr": "pevam",
+      "en": [
+        "i sing"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_bend",
+      "sr": "bend",
+      "en": [
+        "band"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_muzika",
+      "sr": "muzika",
+      "en": [
+        "music"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_glasno",
+      "sr": "glasno",
+      "en": [
+        "loud",
+        "loudly"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_tiho",
+      "sr": "tiho",
+      "en": [
+        "quiet",
+        "quietly"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_omiljen",
+      "sr": "omiljen",
+      "en": [
+        "favorite",
+        "favourite"
+      ],
+      "notes": "omiljen / omiljena / omiljeno",
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_sviram",
+      "sr": "sviram",
+      "en": [
+        "i play (an instrument)"
+      ],
+      "tags": [
+        "music"
+      ]
+    },
+    {
+      "id": "voc_m_veceras",
+      "sr": "večeras",
+      "en": [
+        "tonight"
+      ],
+      "tags": [
+        "music"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_music_l1",
+      "title": "Pesme",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "song",
+            "singer",
+            "guitar",
+            "concert"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_pesma"
+          ],
+          "promptSr": "pesma",
+          "id": "t_music_l1_e01"
+        },
+        {
+          "type": "typing",
+          "promptEn": "concert",
+          "accepted": [
+            "koncert"
+          ],
+          "vocabRefs": [
+            "voc_m_koncert"
+          ],
+          "id": "t_music_l1_e02"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I listen to music.",
+          "tiles": [
+            "slušam",
+            "muziku",
+            "muzika",
+            "pevam"
+          ],
+          "accepted": [
+            "slušam muziku"
+          ],
+          "vocabRefs": [
+            "voc_m_slusam",
+            "voc_m_muzika"
+          ],
+          "id": "t_music_l1_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Slušam ___. (I'm listening to a song.)",
+          "options": [
+            "pesmu",
+            "pesma",
+            "pesme"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_slusam",
+            "voc_m_pesma"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_music_l1_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "gitara",
+            "bubanj",
+            "klavir",
+            "violina"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_gitara"
+          ],
+          "promptEn": "guitar",
+          "id": "t_music_l1_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "pevam pesmu",
+          "accepted": [
+            "pevam pesmu"
+          ],
+          "vocabRefs": [
+            "voc_m_pevam",
+            "voc_m_pesma"
+          ],
+          "id": "t_music_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "singer (woman)",
+            "dancer",
+            "guitarist",
+            "drummer"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_pevacica"
+          ],
+          "promptSr": "pevačica",
+          "id": "t_music_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "band",
+          "accepted": [
+            "bend"
+          ],
+          "vocabRefs": [
+            "voc_m_bend"
+          ],
+          "id": "t_music_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_music_l2",
+      "title": "Koncert",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "loud",
+            "quiet",
+            "slow",
+            "fast"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_glasno"
+          ],
+          "promptSr": "glasno",
+          "id": "t_music_l2_e01"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "The concert is tonight.",
+          "tiles": [
+            "koncert",
+            "je",
+            "večeras",
+            "sutra"
+          ],
+          "accepted": [
+            "koncert je večeras"
+          ],
+          "vocabRefs": [
+            "voc_m_koncert",
+            "voc_m_veceras"
+          ],
+          "id": "t_music_l2_e02"
+        },
+        {
+          "type": "typing",
+          "promptEn": "I sing",
+          "accepted": [
+            "pevam"
+          ],
+          "vocabRefs": [
+            "voc_m_pevam"
+          ],
+          "id": "t_music_l2_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Sviram ___. (I play the guitar.)",
+          "options": [
+            "gitaru",
+            "gitara",
+            "gitare"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_sviram",
+            "voc_m_gitara"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_music_l2_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "tiho",
+            "glasno",
+            "brzo",
+            "sporo"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_m_tiho"
+          ],
+          "promptEn": "quietly",
+          "id": "t_music_l2_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "volim ovu pesmu",
+          "accepted": [
+            "volim ovu pesmu"
+          ],
+          "vocabRefs": [
+            "voc_m_pesma"
+          ],
+          "id": "t_music_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "This is my favorite song.",
+          "tiles": [
+            "ovo",
+            "je",
+            "moja",
+            "omiljena",
+            "pesma",
+            "moj"
+          ],
+          "accepted": [
+            "ovo je moja omiljena pesma"
+          ],
+          "vocabRefs": [
+            "voc_m_omiljen",
+            "voc_m_pesma"
+          ],
+          "id": "t_music_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "song",
+          "accepted": [
+            "pesma"
+          ],
+          "vocabRefs": [
+            "voc_m_pesma"
+          ],
+          "id": "t_music_l2_e08"
+        }
+      ]
+    }
+  ]
+}

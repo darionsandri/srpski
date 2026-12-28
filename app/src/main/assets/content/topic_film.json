@@ -1,0 +1,384 @@
+{
+  "unitId": "t_film",
+  "vocab": [
+    {
+      "id": "voc_fi_film",
+      "sr": "film",
+      "en": [
+        "film",
+        "movie"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_serija",
+      "sr": "serija",
+      "en": [
+        "series",
+        "tv series",
+        "show"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_glumac",
+      "sr": "glumac",
+      "en": [
+        "actor"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_glumica",
+      "sr": "glumica",
+      "en": [
+        "actress"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_bioskop",
+      "sr": "bioskop",
+      "en": [
+        "cinema",
+        "movie theater"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_gledam",
+      "sr": "gledam",
+      "en": [
+        "i watch",
+        "i'm watching"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_smesno",
+      "sr": "smešno",
+      "en": [
+        "funny"
+      ],
+      "notes": "smešan / smešna / smešno",
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_strasno",
+      "sr": "strašno",
+      "en": [
+        "scary",
+        "terrible"
+      ],
+      "notes": "strašan / strašna / strašno",
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_dosadno",
+      "sr": "dosadno",
+      "en": [
+        "boring"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_zanimljivo",
+      "sr": "zanimljivo",
+      "en": [
+        "interesting"
+      ],
+      "notes": "zanimljiv / zanimljiva / zanimljivo",
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_veceras",
+      "sr": "večeras",
+      "en": [
+        "tonight"
+      ],
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "voc_fi_kraj",
+      "sr": "kraj",
+      "en": [
+        "end",
+        "the end"
+      ],
+      "tags": [
+        "film"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_film_l1",
+      "title": "Bioskop",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "cinema",
+            "theatre",
+            "film",
+            "ticket"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_bioskop"
+          ],
+          "promptSr": "bioskop",
+          "id": "t_film_l1_e01"
+        },
+        {
+          "type": "typing",
+          "promptEn": "actor",
+          "accepted": [
+            "glumac"
+          ],
+          "vocabRefs": [
+            "voc_fi_glumac"
+          ],
+          "id": "t_film_l1_e02"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I'm watching a series.",
+          "tiles": [
+            "gledam",
+            "seriju",
+            "serija",
+            "film"
+          ],
+          "accepted": [
+            "gledam seriju"
+          ],
+          "vocabRefs": [
+            "voc_fi_gledam",
+            "voc_fi_serija"
+          ],
+          "id": "t_film_l1_e03"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Gledam ___. (I'm watching a film.)",
+          "options": [
+            "film",
+            "filma",
+            "filmu"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_gledam",
+            "voc_fi_film"
+          ],
+          "grammarRefs": [
+            "gr_acc_masc_inanimate"
+          ],
+          "id": "t_film_l1_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "glumica",
+            "glumac",
+            "pevačica",
+            "rediteljka"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_glumica"
+          ],
+          "promptEn": "actress",
+          "id": "t_film_l1_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "idemo u bioskop",
+          "accepted": [
+            "idemo u bioskop"
+          ],
+          "vocabRefs": [
+            "voc_fi_bioskop"
+          ],
+          "id": "t_film_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "funny",
+            "scary",
+            "boring",
+            "sad"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_smesno"
+          ],
+          "promptSr": "smešno",
+          "id": "t_film_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "tonight",
+          "accepted": [
+            "večeras"
+          ],
+          "vocabRefs": [
+            "voc_fi_veceras"
+          ],
+          "id": "t_film_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_film_l2",
+      "title": "Kakav je film?",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "boring",
+            "interesting",
+            "funny",
+            "long"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_dosadno"
+          ],
+          "promptSr": "dosadno",
+          "id": "t_film_l2_e01"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "The film is interesting.",
+          "tiles": [
+            "film",
+            "je",
+            "zanimljiv",
+            "zanimljiva"
+          ],
+          "accepted": [
+            "film je zanimljiv"
+          ],
+          "vocabRefs": [
+            "voc_fi_film",
+            "voc_fi_zanimljivo"
+          ],
+          "id": "t_film_l2_e02"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Serija je ___. (The series is scary.)",
+          "options": [
+            "strašna",
+            "strašan",
+            "strašno"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_serija",
+            "voc_fi_strasno"
+          ],
+          "grammarRefs": [
+            "gr_adj_agreement"
+          ],
+          "id": "t_film_l2_e03"
+        },
+        {
+          "type": "typing",
+          "promptEn": "the end",
+          "accepted": [
+            "kraj"
+          ],
+          "vocabRefs": [
+            "voc_fi_kraj"
+          ],
+          "id": "t_film_l2_e04"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "zanimljivo",
+            "dosadno",
+            "smešno",
+            "strašno"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_fi_zanimljivo"
+          ],
+          "promptEn": "interesting",
+          "id": "t_film_l2_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "ovaj film je smešan",
+          "accepted": [
+            "ovaj film je smešan"
+          ],
+          "vocabRefs": [
+            "voc_fi_film",
+            "voc_fi_smesno"
+          ],
+          "id": "t_film_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "Do you like this series?",
+          "tiles": [
+            "da",
+            "li",
+            "ti",
+            "se",
+            "sviđa",
+            "ova",
+            "serija",
+            "ovaj"
+          ],
+          "accepted": [
+            "da li ti se sviđa ova serija"
+          ],
+          "vocabRefs": [
+            "voc_fi_serija"
+          ],
+          "id": "t_film_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "film",
+          "accepted": [
+            "film"
+          ],
+          "vocabRefs": [
+            "voc_fi_film"
+          ],
+          "id": "t_film_l2_e08"
+        }
+      ]
+    }
+  ]
+}

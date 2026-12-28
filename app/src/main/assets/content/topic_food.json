@@ -1,0 +1,398 @@
+{
+  "unitId": "t_food",
+  "vocab": [
+    {
+      "id": "voc_f_jelovnik",
+      "sr": "jelovnik",
+      "en": [
+        "menu"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_konobar",
+      "sr": "konobar",
+      "en": [
+        "waiter"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_sto",
+      "sr": "sto",
+      "en": [
+        "table"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_supa",
+      "sr": "supa",
+      "en": [
+        "soup"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_salata",
+      "sr": "salata",
+      "en": [
+        "salad"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_piletina",
+      "sr": "piletina",
+      "en": [
+        "chicken"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_riba",
+      "sr": "riba",
+      "en": [
+        "fish"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_ukusno",
+      "sr": "ukusno",
+      "en": [
+        "tasty",
+        "delicious"
+      ],
+      "notes": "ukusan / ukusna / ukusno by gender",
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_gladan",
+      "sr": "gladan sam",
+      "en": [
+        "i'm hungry",
+        "i am hungry"
+      ],
+      "notes": "gladna sam (woman speaking)",
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_zedan",
+      "sr": "žedan sam",
+      "en": [
+        "i'm thirsty",
+        "i am thirsty"
+      ],
+      "notes": "žedna sam (woman speaking)",
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_dorucak",
+      "sr": "doručak",
+      "en": [
+        "breakfast"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_rucak",
+      "sr": "ručak",
+      "en": [
+        "lunch"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_vecera",
+      "sr": "večera",
+      "en": [
+        "dinner"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "voc_f_zelim",
+      "sr": "želim",
+      "en": [
+        "i want"
+      ],
+      "tags": [
+        "food"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "t_food_l1",
+      "title": "Jelovnik",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "menu",
+            "bill",
+            "table",
+            "waiter"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_jelovnik"
+          ],
+          "promptSr": "jelovnik",
+          "id": "t_food_l1_e01"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "konobar",
+            "kuvar",
+            "sto",
+            "račun"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_konobar"
+          ],
+          "promptEn": "waiter",
+          "id": "t_food_l1_e02"
+        },
+        {
+          "type": "typing",
+          "promptEn": "soup",
+          "accepted": [
+            "supa"
+          ],
+          "vocabRefs": [
+            "voc_f_supa"
+          ],
+          "id": "t_food_l1_e03"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "I want a salad.",
+          "tiles": [
+            "želim",
+            "salatu",
+            "salata",
+            "supu"
+          ],
+          "accepted": [
+            "želim salatu"
+          ],
+          "vocabRefs": [
+            "voc_f_zelim",
+            "voc_f_salata"
+          ],
+          "id": "t_food_l1_e04"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Želim ___. (I want fish.)",
+          "options": [
+            "ribu",
+            "riba",
+            "ribe"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_zelim",
+            "voc_f_riba"
+          ],
+          "grammarRefs": [
+            "gr_acc_sg_f"
+          ],
+          "id": "t_food_l1_e05"
+        },
+        {
+          "type": "listening",
+          "audioText": "piletina",
+          "accepted": [
+            "piletina"
+          ],
+          "vocabRefs": [
+            "voc_f_piletina"
+          ],
+          "id": "t_food_l1_e06"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "tasty",
+            "expensive",
+            "cold",
+            "spicy"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_ukusno"
+          ],
+          "promptSr": "ukusno",
+          "id": "t_food_l1_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "breakfast",
+          "accepted": [
+            "doručak"
+          ],
+          "vocabRefs": [
+            "voc_f_dorucak"
+          ],
+          "id": "t_food_l1_e08"
+        }
+      ]
+    },
+    {
+      "id": "t_food_l2",
+      "title": "Gladan sam",
+      "exercises": [
+        {
+          "type": "multipleChoice",
+          "options": [
+            "gladan sam",
+            "žedan sam",
+            "umoran sam",
+            "sit sam"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_gladan"
+          ],
+          "promptEn": "I'm hungry",
+          "id": "t_food_l2_e01"
+        },
+        {
+          "type": "typing",
+          "promptEn": "I'm thirsty",
+          "accepted": [
+            "žedan sam",
+            "žedna sam"
+          ],
+          "vocabRefs": [
+            "voc_f_zedan"
+          ],
+          "id": "t_food_l2_e02"
+        },
+        {
+          "type": "multipleChoice",
+          "options": [
+            "lunch",
+            "breakfast",
+            "dinner",
+            "snack"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_rucak"
+          ],
+          "promptSr": "ručak",
+          "id": "t_food_l2_e03"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "Lunch is tasty.",
+          "tiles": [
+            "ručak",
+            "je",
+            "ukusan",
+            "ukusna"
+          ],
+          "accepted": [
+            "ručak je ukusan"
+          ],
+          "vocabRefs": [
+            "voc_f_rucak",
+            "voc_f_ukusno"
+          ],
+          "id": "t_food_l2_e04"
+        },
+        {
+          "type": "listening",
+          "audioText": "večera je ukusna",
+          "accepted": [
+            "večera je ukusna"
+          ],
+          "vocabRefs": [
+            "voc_f_vecera",
+            "voc_f_ukusno"
+          ],
+          "id": "t_food_l2_e05"
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Supa je ___. (The soup is tasty.)",
+          "options": [
+            "ukusna",
+            "ukusan",
+            "ukusno"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_f_supa",
+            "voc_f_ukusno"
+          ],
+          "grammarRefs": [
+            "gr_adj_agreement"
+          ],
+          "id": "t_food_l2_e06"
+        },
+        {
+          "type": "wordBank",
+          "promptEn": "A table for two, please.",
+          "tiles": [
+            "sto",
+            "za",
+            "dvoje",
+            "molim",
+            "dva"
+          ],
+          "accepted": [
+            "sto za dvoje molim"
+          ],
+          "vocabRefs": [
+            "voc_f_sto"
+          ],
+          "id": "t_food_l2_e07"
+        },
+        {
+          "type": "typing",
+          "promptEn": "menu",
+          "accepted": [
+            "jelovnik"
+          ],
+          "vocabRefs": [
+            "voc_f_jelovnik"
+          ],
+          "id": "t_food_l2_e08"
+        }
+      ]
+    }
+  ]
+}

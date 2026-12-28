@@ -8,7 +8,107 @@
       "cefr": "A1",
       "description": "Greetings and first phrases",
       "requiresUnit": null,
-      "lessons": ["u01l01", "u01l02", "u01l03"]
+      "lessons": [
+        "u01l01",
+        "u01l02",
+        "u01l03"
+      ]
+    },
+    {
+      "id": "t_sport",
+      "title": "Sport",
+      "cefr": "A1",
+      "description": "Utakmice, timovi i navijanje",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_sport_l1",
+        "t_sport_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "sport"
+      ],
+      "file": "topic_sport.json"
+    },
+    {
+      "id": "t_food",
+      "title": "Hrana",
+      "cefr": "A1",
+      "description": "U restoranu i za stolom",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_food_l1",
+        "t_food_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "food"
+      ],
+      "file": "topic_food.json"
+    },
+    {
+      "id": "t_music",
+      "title": "Muzika",
+      "cefr": "A1",
+      "description": "Pesme, bendovi i koncerti",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_music_l1",
+        "t_music_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "music"
+      ],
+      "file": "topic_music.json"
+    },
+    {
+      "id": "t_travel",
+      "title": "Putovanja",
+      "cefr": "A1",
+      "description": "Stanice, karte i snalaženje u gradu",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_travel_l1",
+        "t_travel_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "travel"
+      ],
+      "file": "topic_travel.json"
+    },
+    {
+      "id": "t_film",
+      "title": "Film i TV",
+      "cefr": "A1",
+      "description": "Bioskop, serije i utisci",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_film_l1",
+        "t_film_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "film"
+      ],
+      "file": "topic_film.json"
+    },
+    {
+      "id": "t_tech",
+      "title": "Tehnologija",
+      "cefr": "A1",
+      "description": "Telefoni, poruke i kad nešto ne radi",
+      "requiresUnit": "u01",
+      "lessons": [
+        "t_tech_l1",
+        "t_tech_l2"
+      ],
+      "kind": "topic",
+      "topics": [
+        "tech"
+      ],
+      "file": "topic_tech.json"
     }
   ]
 }
