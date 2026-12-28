@@ -92,3 +92,24 @@ def ensure_site(site: Path) -> None:
     (site / "state").mkdir(parents=True, exist_ok=True)
     if not (site / "packs" / "index.json").exists():
         (site / "packs" / "index.json").write_bytes(_dump({"schemaVersion": 1, "packs": []}))
+
+
+def remove_video(site: Path, video_id: str) -> list[str]:
+    """Deletes every lesson built from [video_id] and republishes the affected packs."""
+    changed = []
+    for pack_dir in sorted((site / "packs").glob("yt-*")):
+        unit_path, manifest_path = pack_dir / "unit.json", pack_dir / "manifest.json"
+        if not unit_path.exists() or not manifest_path.exists():
+            continue
+        unit = load_json(unit_path, {})
+        keep = [l for l in unit.get("lessons", [])
+                if not any(e.get("youtubeId") == video_id for e in l.get("exercises", []))]
+        if len(keep) == len(unit.get("lessons", [])):
+            continue
+        unit["lessons"] = keep
+        unit_path.write_bytes(_dump(unit))
+        topic = pack_dir.name.removeprefix("yt-")
+        label = load_json(manifest_path, {}).get("title", topic).removeprefix("Video: ")
+        add_lessons(site, topic, label, [], [])
+        changed.append(pack_dir.name)
+    return changed

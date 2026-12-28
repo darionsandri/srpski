@@ -15,6 +15,12 @@ on:
       per_topic:
         description: "New lessons per topic"
         default: "3"
+      video_url:
+        description: "Optional: make a lesson from this one YouTube link (uses the first topic above)"
+        default: ""
+      remove_video:
+        description: "Optional: delete the lesson made from this YouTube link"
+        default: ""
   schedule:
     - cron: "17 9 * * 1"   # Mondays 09:17 UTC
 
@@ -51,10 +57,18 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOPICS: ${{ github.event.inputs.topics || 'sport,food,music,travel,film,tech' }}
+          PER_TOPIC: ${{ github.event.inputs.per_topic || '3' }}
+          VIDEO_URL: ${{ github.event.inputs.video_url }}
+          REMOVE_VIDEO: ${{ github.event.inputs.remove_video }}
         run: |
-          python tools/curate/curate.py --site site \
-            --topics "${{ github.event.inputs.topics || 'sport,food,music,travel,film,tech' }}" \
-            --per-topic "${{ github.event.inputs.per_topic || '3' }}"
+          if [ -n "$REMOVE_VIDEO" ]; then
+            python tools/curate/curate.py --site site --remove "$REMOVE_VIDEO"
+          elif [ -n "$VIDEO_URL" ]; then
+            python tools/curate/curate.py --site site --video "$VIDEO_URL" --topics "${TOPICS%%,*}"
+          else
+            python tools/curate/curate.py --site site --topics "$TOPICS" --per-topic "$PER_TOPIC"
+          fi
 
       - name: Publish
         working-directory: site

@@ -65,6 +65,8 @@ data class LessonDef(
  * videoTranslate: youtubeId, startSec, endSec, transcriptSr, accepted (type what you hear, in Serbian)
  * videoGist:      youtubeId, startSec, endSec, promptEn, options, correctIndex
  * videoCloze:     youtubeId, startSec, endSec, transcriptSr (with ___), accepted
+ * videoWatch:     youtubeId, startSec, endSec (1–3 min), transcriptSr (captions shown on request); ungraded
+ * videoQuestion:  youtubeId, startSec, endSec, promptSr/promptEn, options, correctIndex (about the watched stretch)
  */
 @Serializable
 data class ExerciseDef(

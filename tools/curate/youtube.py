@@ -32,6 +32,21 @@ class Transcript:
     auto_generated: bool = False
 
 
+_ID = r"[A-Za-z0-9_-]{11}"
+
+
+def parse_video_id(url_or_id: str) -> str | None:
+    """Accepts a bare id or any common YouTube URL (watch, youtu.be, shorts, embed, live, mobile)."""
+    s = url_or_id.strip()
+    if re.fullmatch(_ID, s):
+        return s
+    for pat in (rf"[?&]v=({_ID})", rf"youtu\.be/({_ID})", rf"/(?:shorts|embed|live|v)/({_ID})"):
+        m = re.search(pat, s)
+        if m:
+            return m.group(1)
+    return None
+
+
 def parse_duration(iso: str) -> int:
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
     if not m:

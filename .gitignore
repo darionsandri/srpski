@@ -46,3 +46,6 @@ Thumbs.db
 .claude/
 
 !app/debug.keystore
+
+# Local secrets (e.g. written by `elevenlabs onboard`)
+/.env
