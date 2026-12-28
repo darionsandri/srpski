@@ -45,5 +45,7 @@ Thumbs.db
 # Claude / IDE specific caches
 .claude/
 
+!app/debug.keystore
+
 # Local secrets (e.g. written by `elevenlabs onboard`)
 /.env
