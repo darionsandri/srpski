@@ -34,6 +34,18 @@ android {
         )
     }
 
+    // A fixed, committed debug key so every CI-built APK installs over the previous one
+    // without uninstalling (a fresh runner would otherwise sign with a new random key).
+    // Debug keys use the public "android" password and are not secret; release signing is separate.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
