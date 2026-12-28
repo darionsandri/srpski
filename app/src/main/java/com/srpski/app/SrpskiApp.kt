@@ -14,6 +14,11 @@ import com.srpski.app.data.media.TopicClassifier
 import com.srpski.app.data.media.YouTubeApi
 import com.srpski.app.data.model.TopicMap
 import com.srpski.app.platform.Tts
+import com.srpski.app.platform.VoiceOption
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import com.srpski.app.work.PackCheckWorker
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -86,7 +91,15 @@ class SrpskiApp : Application() {
         )
 
         PackCheckWorker.schedule(this)
+
+        // Keep the speech engine on the voice chosen in Settings.
+        appScope.launch {
+            userPrefs.audioVoice.collect { tts.choice = VoiceOption.fromId(it) }
+        }
     }
+
+    /** Process-lifetime scope for app-wide observers. */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private fun loadTopicMap(): TopicMap {
         val text = assets.open("topics/topic_map.json").bufferedReader(Charsets.UTF_8).use { it.readText() }

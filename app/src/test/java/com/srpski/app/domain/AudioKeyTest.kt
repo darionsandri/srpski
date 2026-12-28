@@ -11,3 +11,10 @@ class AudioKeyTest {
         assertEquals("0b8dc9dfc5c77fe3", Tts.audioKey("  dobro   VEČE "))
     }
 }
+
+class PreviewKeyTest {
+    /** generate_audio.py renders PREVIEW_TEXT under this key for every provider. */
+    @Test fun previewSentenceKeyMatchesGenerator() {
+        assertEquals("a14019ce3a3d1bc0", Tts.audioKey(Tts.PREVIEW_TEXT))
+    }
+}

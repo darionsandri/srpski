@@ -21,6 +21,8 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,6 +38,7 @@ import com.srpski.app.ui.components.ScreenHeader
 import com.srpski.app.ui.components.ScreenPadding
 import com.srpski.app.ui.components.SectionLabel
 import com.srpski.app.ui.components.t
+import com.srpski.app.platform.VoiceOption
 import com.srpski.app.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
@@ -87,6 +90,11 @@ fun SettingsScreen(
                     onChange = { scope.launch { app.userPrefs.setDynamicColor(it) } }
                 )
             }
+        }
+
+        SectionLabel(t("Glas", "Voice"))
+        SettingsCard {
+            VoicePicker(app)
         }
 
         SectionLabel(t("Vežbanje", "Practice"))
@@ -172,4 +180,69 @@ private fun themeLabel(mode: ThemeMode): String = when (mode) {
     ThemeMode.SYSTEM -> t("Sistem", "System")
     ThemeMode.LIGHT -> t("Svetla", "Light")
     ThemeMode.DARK -> t("Tamna", "Dark")
+}
+
+@Composable
+private fun VoicePicker(app: SrpskiApp) {
+    val scope = rememberCoroutineScope()
+    val selectedId by app.userPrefs.audioVoice.collectAsState(initial = "auto")
+    val selected = VoiceOption.fromId(selectedId)
+    val options = listOf(
+        VoiceOption.AUTO, VoiceOption.ELEVENLABS, VoiceOption.GOOGLE, VoiceOption.AZURE, VoiceOption.PHONE
+    )
+    Text(
+        t("Ko izgovara srpske reči i rečenice", "Who speaks the Serbian words and sentences"),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    Spacer(Modifier.height(4.dp))
+    options.forEach { option ->
+        val count = app.tts.clipCount(option)
+        val available = option == VoiceOption.AUTO || option == VoiceOption.PHONE || count > 0
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(enabled = available) {
+                    scope.launch { app.userPrefs.setAudioVoice(option.id) }
+                }
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(
+                selected = option == selected,
+                enabled = available,
+                onClick = { scope.launch { app.userPrefs.setAudioVoice(option.id) } }
+            )
+            Column(Modifier.weight(1f)) {
+                Text(voiceTitle(option), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    voiceSubtitle(option, count, app.tts.autoResolved()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = { app.tts.preview(option) }, enabled = available) {
+                Text(t("Poslušaj", "Listen"))
+            }
+        }
+    }
+}
+
+@Composable
+private fun voiceTitle(option: VoiceOption): String = when (option) {
+    VoiceOption.AUTO -> t("Najbolji dostupan", "Best available")
+    VoiceOption.ELEVENLABS -> "ElevenLabs · Vuk"
+    VoiceOption.GOOGLE -> "Google · Chirp 3 HD"
+    VoiceOption.AZURE -> "Azure · Nicholas"
+    VoiceOption.PHONE -> t("Glas telefona", "Phone voice")
+}
+
+@Composable
+private fun voiceSubtitle(option: VoiceOption, count: Int, auto: VoiceOption): String = when (option) {
+    VoiceOption.AUTO -> t("Sada: ", "Now: ") + voiceTitle(auto)
+    VoiceOption.PHONE -> t("Uvek dostupan, bez interneta; kvalitet zavisi od telefona",
+        "Always available, offline; quality depends on your phone")
+    else -> if (count > 0) t("Snimaka: $count", "$count recordings")
+    else t("Nije podešeno — pokreni „Generate audio“ na GitHub-u",
+        "Not set up — run \"Generate audio\" on GitHub")
 }

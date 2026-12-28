@@ -30,6 +30,13 @@ class UserPrefs(private val context: Context) {
     /** Install video/topic packs that match the user's interests without asking. */
     val autoInstallForInterests: Flow<Boolean> = context.dataStore.data.map { it[KEY_AUTO_INSTALL] ?: true }
 
+    /** Voice for spoken Serbian: "auto" | "elevenlabs" | "google" | "azure" | "phone". */
+    val audioVoice: Flow<String> = context.dataStore.data.map { it[KEY_AUDIO_VOICE] ?: "auto" }
+
+    suspend fun setAudioVoice(id: String) {
+        context.dataStore.edit { it[KEY_AUDIO_VOICE] = id }
+    }
+
     /** Interface language: "sr" (default, Latin script) or "en". Lesson content is unaffected. */
     val uiLanguage: Flow<String> = context.dataStore.data.map { it[KEY_UI_LANG] ?: "sr" }
 
@@ -62,6 +69,7 @@ class UserPrefs(private val context: Context) {
         private val KEY_AUTO_CHECK: Preferences.Key<Boolean> = booleanPreferencesKey("auto_check_packs")
         private val KEY_THEME_MODE: Preferences.Key<String> = stringPreferencesKey("theme_mode")
         private val KEY_DYNAMIC_COLOR: Preferences.Key<Boolean> = booleanPreferencesKey("dynamic_color")
+        private val KEY_AUDIO_VOICE: Preferences.Key<String> = stringPreferencesKey("audio_voice")
         private val KEY_UI_LANG: Preferences.Key<String> = stringPreferencesKey("ui_language")
         private val KEY_AUTO_INSTALL: Preferences.Key<Boolean> = booleanPreferencesKey("auto_install_for_interests")
     }

@@ -1,31 +1,56 @@
 # Serbian audio
 
-The app speaks Serbian through `platform/Tts.kt`: it plays a pre-generated clip
-from `app/src/main/assets/audio/<key>.mp3` when one exists, otherwise the
-phone's Serbian TTS voice.
+Settings → **Glas / Voice** picks who speaks Serbian:
 
-## Recommended: ElevenLabs, voice "Vuk"
-- Voice id `GLN45KNb8awuFuikUQiQ` (Serbian, from the ElevenLabs voice library).
-- Only Eleven v3 / v4 support Serbian; Multilingual v2 and Flash v2.5 do not.
-- API price ~$0.08 per 1,000 characters for v3/v4 (Dec 2026). The whole current
-  course is ~800 characters, i.e. cents. A 20-unit course is roughly 50–150k
-  characters: $4–12, one time. Starter plan ($6/mo, 75k chars) also works.
+| Option | Needs | Cost for this course (~850 characters today) |
+|---|---|---|
+| Best available (default) | nothing | uses the first recorded voice that's set up, else the phone |
+| ElevenLabs · Vuk | `ELEVENLABS_API_KEY` | ~$0.08 per 1K characters → cents |
+| Google · Chirp 3 HD | `GOOGLE_TTS_API_KEY` | first 1M characters/month free, then $30 per 1M |
+| Azure · Nicholas | `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` | 0.5M characters/month free |
+| Phone voice | nothing | free, offline, quality varies by phone |
 
-Generate:
+Recorded voices are generated once, committed to `app/src/main/assets/audio/<provider>/`,
+and shipped inside the app — no API key ever goes into the APK, they work offline,
+and you pay per phrase once, not per listen. Each has a "Listen" button that plays
+the same sentence so you can compare them by ear.
+
+## Set up a provider (once)
+
+### ElevenLabs (voice "Vuk")
+1. Sign in at elevenlabs.io → your profile → **API Keys** → Create key (Text to Speech permission is enough).
+2. Vuk (`GLN45KNb8awuFuikUQiQ`) is a voice-library voice. If generation fails saying the
+   voice needs a paid plan, the Starter plan ($6/month, cancel after) covers this course.
+3. GitHub repo → Settings → Secrets and variables → Actions → New secret: `ELEVENLABS_API_KEY`.
+
+### Google Cloud (Chirp 3 HD)
+1. console.cloud.google.com → pick or create a project (the YouTube one works) → **Billing** must be
+   enabled even though this usage stays inside the free tier.
+2. APIs & Services → Library → enable **Cloud Text-to-Speech API**.
+3. APIs & Services → Credentials → Create credentials → API key → restrict it to Cloud Text-to-Speech API.
+4. Add secret `GOOGLE_TTS_API_KEY`.
+   Google's Serbian voices read Cyrillic, so the generator converts the Latin text automatically.
+   Default voice `sr-RS-Chirp3-HD-Charon` (male); try `...-Kore` for a female voice.
+
+### Azure (Nicholas)
+1. portal.azure.com → Create a resource → **Speech** (Azure AI services) → pricing tier **Free F0**.
+2. Open the resource → **Keys and Endpoint** → copy *Key 1* and *Location/Region* (e.g. `westeurope`).
+3. Add secrets `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`.
+   Uses `sr-Latn-RS-NicholasNeural`, which reads Latin script directly (`sr-Latn-RS-SophieNeural` is female).
+
+## Generate
+GitHub → Actions → **Generate audio** → Run workflow:
+- Branch: the one you'll build (main after merging).
+- Provider: one of them, or `all-configured`.
+- Limit: `10` to audition a voice cheaply, `0` for everything.
+
+The workflow commits the clips back to that branch. Then run **Android CI** (Run workflow)
+to get a fresh APK, open Settings → Glas, and press Listen on each voice.
+Re-running after adding lessons only generates the new phrases.
+
+Locally instead:
     pip install requests
-    python tools/audio/generate_audio.py                  # count + cost, no API calls
-    ELEVENLABS_API_KEY=... python tools/audio/generate_audio.py --limit 10 --yes   # listen first
-    ELEVENLABS_API_KEY=... python tools/audio/generate_audio.py --yes
-Commit the mp3s. Re-running only generates phrases that don't have a clip yet.
+    python tools/audio/generate_audio.py --provider google            # dry run: count + cost
+    GOOGLE_TTS_API_KEY=... python tools/audio/generate_audio.py --provider google --yes
 
-## Alternatives evaluated
-| Option | Serbian | Cost | Notes |
-|---|---|---|---|
-| ElevenLabs v3/v4 | Yes | ~$0.08 / 1k chars | Most natural; pick the voice by ear |
-| Google Cloud Chirp 3 HD | Yes (sr-RS, Cyrillic) | free first 1M chars/mo, then $30/1M | Transliterate Latin→Cyrillic before sending |
-| Azure Neural | Yes | 0.5M chars/mo free | Solid, more synthetic |
-| Phone TTS (current fallback) | Depends on device | Free | Quality varies; needs the Serbian voice installed |
-
-Why pre-generate instead of calling an API from the app: no API key inside the
-APK (keys in apps can be extracted), works offline, identical audio every time,
-and you pay once per phrase instead of per listen.
+Override a voice with `--voice` (an ElevenLabs voice id, Google voice name, or Azure voice name).
