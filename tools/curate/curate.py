@@ -34,6 +34,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="search and report, don't call Claude or write")
     ap.add_argument("--video", help="make a lesson from this one YouTube link or id (uses the first of --topics)")
     ap.add_argument("--remove", help="delete every lesson made from this YouTube link or id")
+    ap.add_argument("--retry-skipped", action="store_true",
+                    help="look again at videos skipped for captions (e.g. after a block)")
     args = ap.parse_args()
 
     topic_map = json.loads((REPO / "app/src/main/assets/topics/topic_map.json").read_text("utf-8"))
@@ -61,7 +63,10 @@ def main() -> int:
 
     seen_path = args.site / "state" / "seen.json"
     seen: dict = load_json(seen_path, {})
+    if args.retry_skipped:
+        seen = {k: v for k, v in seen.items() if v not in ("no serbian captions", "captions blocked")}
     report = []
+    blocked = 0
 
     for topic in topics:
         if topic not in labels:
@@ -84,9 +89,14 @@ def main() -> int:
                         break
                     if not MIN_SEC <= v.duration_sec <= MAX_SEC:
                         seen[v.video_id] = "length"; continue
-                    if v.audio_lang and not v.audio_lang.startswith("sr"):
+                    if v.audio_lang and not v.audio_lang.startswith(("sr", "sh")):
                         seen[v.video_id] = f"lang:{v.audio_lang}"; continue
-                    tr = youtube.fetch_transcript(v.video_id, allow_auto=not args.no_auto_captions)
+                    try:
+                        tr = youtube.fetch_transcript(v.video_id, allow_auto=not args.no_auto_captions)
+                    except youtube.CaptionsBlocked as e:
+                        seen[v.video_id] = "captions blocked"; blocked += 1
+                        print(f"! YouTube blocked the caption request for {v.video_id} ({e})")
+                        continue
                     if tr is None:
                         seen[v.video_id] = "no serbian captions"; continue
                     if args.dry_run:
@@ -111,6 +121,9 @@ def main() -> int:
     if not args.dry_run:
         seen_path.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print("\n".join(report))
+    if blocked:
+        print(f"\n{blocked} caption request(s) were blocked by YouTube. This happens from cloud servers; "
+              "run curation from a home connection instead (see tools/curate/README.md).")
     return 0
 
 

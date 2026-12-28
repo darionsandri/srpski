@@ -21,6 +21,10 @@ on:
       remove_video:
         description: "Optional: delete the lesson made from this YouTube link"
         default: ""
+      retry_skipped:
+        description: "Look again at videos skipped for missing/blocked captions"
+        type: boolean
+        default: false
   schedule:
     - cron: "17 9 * * 1"   # Mondays 09:17 UTC
 
@@ -61,13 +65,15 @@ jobs:
           PER_TOPIC: ${{ github.event.inputs.per_topic || '3' }}
           VIDEO_URL: ${{ github.event.inputs.video_url }}
           REMOVE_VIDEO: ${{ github.event.inputs.remove_video }}
+          RETRY: ${{ github.event.inputs.retry_skipped }}
         run: |
           if [ -n "$REMOVE_VIDEO" ]; then
             python tools/curate/curate.py --site site --remove "$REMOVE_VIDEO"
           elif [ -n "$VIDEO_URL" ]; then
             python tools/curate/curate.py --site site --video "$VIDEO_URL" --topics "${TOPICS%%,*}"
           else
-            python tools/curate/curate.py --site site --topics "$TOPICS" --per-topic "$PER_TOPIC"
+            extra=(); [ "$RETRY" = "true" ] && extra+=(--retry-skipped)
+            python tools/curate/curate.py --site site --topics "$TOPICS" --per-topic "$PER_TOPIC" "${extra[@]}"
           fi
 
       - name: Publish
