@@ -180,3 +180,20 @@ def test_one_video_end_to_end(tmp_path, monkeypatch):
     unit = json.loads((tmp_path / "packs/yt-sport/unit.json").read_text())
     assert unit["lessons"][0]["id"] == "v_sport_abc123XYZ__"
     assert unit["lessons"][0]["exercises"][0]["type"] == "videoWatch"
+
+
+def test_blocked_captions_are_reported_not_hidden(monkeypatch):
+    import pytest
+    import youtube_transcript_api
+    import youtube as yt
+
+    class IpBlocked(Exception):
+        pass
+
+    class FakeApi:
+        def list(self, vid):
+            raise IpBlocked("blocked")
+
+    monkeypatch.setattr(youtube_transcript_api, "YouTubeTranscriptApi", FakeApi)
+    with pytest.raises(yt.CaptionsBlocked):
+        yt.fetch_transcript("abc123XYZ_-")

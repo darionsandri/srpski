@@ -91,16 +91,29 @@ def details(api_key: str, ids: list[str]) -> list[Video]:
     return out
 
 
-SERBIAN_CODES = ["sr", "sr-Latn", "sr-Cyrl", "sr-RS"]
+SERBIAN_CODES = ["sr", "sr-Latn", "sr-Cyrl", "sr-RS", "sh"]
+
+
+class CaptionsBlocked(Exception):
+    """YouTube refused the request (typical from cloud/datacenter IPs), as opposed to no captions."""
+
+
+_BLOCK_HINTS = ("RequestBlocked", "IpBlocked", "TooManyRequests", "YouTubeRequestFailed", "PoTokenRequired")
 
 
 def fetch_transcript(video_id: str, allow_auto: bool = True) -> Transcript | None:
     """Serbian captions only (manual preferred). Cyrillic is transliterated to Latin.
-    Uses the unofficial youtube-transcript-api; see README for the terms caveat."""
+    Returns None when the video has no Serbian captions; raises CaptionsBlocked when
+    YouTube blocks the request. Uses the unofficial youtube-transcript-api (see README)."""
     from youtube_transcript_api import YouTubeTranscriptApi
     api = YouTubeTranscriptApi()
     try:
         listing = api.list(video_id)
+    except Exception as e:
+        if any(h in type(e).__name__ for h in _BLOCK_HINTS):
+            raise CaptionsBlocked(type(e).__name__) from e
+        return None
+    try:
         try:
             tr = listing.find_manually_created_transcript(SERBIAN_CODES)
         except Exception:
@@ -108,7 +121,9 @@ def fetch_transcript(video_id: str, allow_auto: bool = True) -> Transcript | Non
                 return None
             tr = listing.find_generated_transcript(SERBIAN_CODES)
         fetched = tr.fetch()
-    except Exception:
+    except Exception as e:
+        if any(h in type(e).__name__ for h in _BLOCK_HINTS):
+            raise CaptionsBlocked(type(e).__name__) from e
         return None
     segs = []
     for sn in fetched:
