@@ -14,7 +14,9 @@ import kotlinx.coroutines.launch
 data class Feedback(
     val result: GradeResult,
     val correctAnswer: String,
-    val accentHint: Boolean = false
+    val accentHint: Boolean = false,
+    /** True when the learner pressed "I don't know" rather than answering. */
+    val skipped: Boolean = false
 )
 
 data class LessonUiState(
@@ -90,6 +92,22 @@ class LessonViewModel(
         finishGrading(ex, result, ex.accepted.firstOrNull() ?: "", accentHint)
     }
 
+    /**
+     * "I don't know": reveal the answer with no penalty beyond honesty — the item
+     * is scheduled for review like a miss and comes back once at the end of the
+     * session, but no XP is lost and the feedback is encouraging rather than red.
+     */
+    fun dontKnow() {
+        val ex = _state.value.current ?: return
+        if (_state.value.feedback != null) return
+        finishGrading(ex, GradeResult.WRONG, answerFor(ex), skipped = true)
+    }
+
+    private fun answerFor(ex: ExerciseDef): String {
+        val choice = ex.correctIndex?.let { ex.options.getOrNull(it) }
+        return choice ?: ex.accepted.firstOrNull().orEmpty()
+    }
+
     private fun strictDiacritics(ex: ExerciseDef): Boolean =
         app.strictDiacritics && ex.diacriticsSensitive
 
@@ -97,7 +115,8 @@ class LessonViewModel(
         ex: ExerciseDef,
         result: GradeResult,
         correctAnswer: String,
-        accentHint: Boolean = false
+        accentHint: Boolean = false,
+        skipped: Boolean = false
     ) {
         val correctEnough = result != GradeResult.WRONG
         val xp = when (result) {
@@ -114,7 +133,7 @@ class LessonViewModel(
             if (xp > 0) app.progress.addXp(xp)
         }
         _state.value = _state.value.copy(
-            feedback = Feedback(result, correctAnswer, accentHint),
+            feedback = Feedback(result, correctAnswer, accentHint, skipped),
             sessionXp = _state.value.sessionXp + xp
         )
     }

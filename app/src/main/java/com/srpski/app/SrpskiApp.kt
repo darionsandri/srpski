@@ -93,6 +93,21 @@ class SrpskiApp : Application() {
         return Json { ignoreUnknownKeys = true }.decodeFromString(TopicMap.serializer(), text)
     }
 
+    /** Set once per process so the home screen only auto-fetches lessons on the first open. */
+    @Volatile var autoInstallAttempted = false
+
+    /** The user's strongest interests: top [n] by weight, ignoring the floor value. */
+    suspend fun topInterestIds(n: Int = 4): List<String> =
+        interests.snapshot().entries
+            .filter { it.value > com.srpski.app.domain.InterestUpdater.MIN_WEIGHT }
+            .sortedByDescending { it.value }
+            .take(n)
+            .map { it.key }
+
+    /** Downloads topic/video packs for the user's interests. Returns how many were installed. */
+    suspend fun autoInstallMatchingPacks(): Int =
+        runCatching { contentSync.autoInstallForTopics(topInterestIds()).size }.getOrDefault(0)
+
     val prefs get() = getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var strictDiacritics: Boolean

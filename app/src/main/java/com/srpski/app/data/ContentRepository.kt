@@ -43,6 +43,13 @@ class ContentRepository(private val context: Context) {
     fun lessonsForUnit(unitId: String): List<LessonDef> =
         snapshot.unitFiles[unitId]?.lessons ?: emptyList()
 
+    fun unitsOfKind(kind: String): List<UnitDef> =
+        snapshot.course.units.filter { it.kind == kind }
+
+    /** Topic ids that have at least one topic or video unit available (bundled or installed). */
+    fun topicsWithContent(kind: String): Set<String> =
+        unitsOfKind(kind).flatMap { it.topics }.toSet()
+
     fun exercisesReferencing(vocabId: String): List<ExerciseDef> =
         snapshot.unitFiles.values.flatMap { u -> u.lessons.flatMap { it.exercises } }
             .filter { vocabId in it.vocabRefs }
@@ -71,7 +78,7 @@ class ContentRepository(private val context: Context) {
     private fun load(): Snapshot {
         val bundledCourse: CourseFile = json.decodeFromString(readAsset("content/course.json"))
         val bundledUnits: Map<String, UnitContentFile> = bundledCourse.units.associate { unit ->
-            val fileName = "content/unit${unit.id.removePrefix("u")}.json"
+            val fileName = "content/" + (unit.file ?: "unit${unit.id.removePrefix("u")}.json")
             unit.id to json.decodeFromString<UnitContentFile>(readAsset(fileName))
         }
 

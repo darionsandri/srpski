@@ -74,6 +74,17 @@ class ContentSync(
         }
     }
 
+    /**
+     * Installs (or updates) every remote pack tagged with one of [topicIds].
+     * Returns the ids that were installed. Best-effort: a failed pack is skipped.
+     */
+    suspend fun autoInstallForTopics(topicIds: Collection<String>, maxPacks: Int = 8): List<String> {
+        val wanted = topicIds.toSet()
+        if (wanted.isEmpty()) return emptyList()
+        val candidates = selectForTopics(refreshIndex(), wanted).take(maxPacks)
+        return candidates.mapNotNull { install(it.summary).getOrNull()?.id }
+    }
+
     suspend fun uninstall(packId: String) = withContext(Dispatchers.IO) {
         dao.delete(packId)
         File(packsDir, packId).deleteRecursively()
@@ -101,6 +112,13 @@ class ContentSync(
     }
 
     companion object {
+        /** Packs whose topics overlap [wanted] that are not installed or are out of date. */
+        internal fun selectForTopics(available: List<AvailablePack>, wanted: Set<String>): List<AvailablePack> =
+            available.filter { a ->
+                a.summary.topics.any { it in wanted } &&
+                    (a.installedVersion == null || a.installedVersion < a.summary.version)
+            }
+
         internal fun joinUrl(base: String, relative: String): String {
             val idx = base.lastIndexOf('/')
             val prefix = if (idx >= 0) base.substring(0, idx + 1) else "$base/"

@@ -5,6 +5,22 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -26,19 +42,54 @@ import com.srpski.app.ui.onboarding.OnboardingScreen
 import com.srpski.app.ui.packs.PacksScreen
 import com.srpski.app.ui.share.ShareIngestScreen
 import com.srpski.app.ui.share.ShareIngestViewModel
+import com.srpski.app.ui.components.LocalUiLang
+import com.srpski.app.ui.components.UiLang
+import com.srpski.app.ui.home.HomeScreen
+import com.srpski.app.ui.settings.SettingsScreen
 import com.srpski.app.ui.theme.SrpskiTheme
+import com.srpski.app.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private var pendingShareText by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Android 15 (targetSdk 35) always draws behind the system bars; opt in
+        // explicitly and pad the root for them so nothing sits under the status
+        // bar, the gesture bar or a camera cutout.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         pendingShareText = extractShareText(intent)
         val app = application as SrpskiApp
         setContent {
-            SrpskiTheme {
-                AppNav(app, pendingShareText, onShareConsumed = { pendingShareText = null })
+            val themeId by app.userPrefs.themeMode.collectAsState(initial = "system")
+            val dynamic by app.userPrefs.dynamicColor.collectAsState(initial = false)
+            val langCode by app.userPrefs.uiLanguage.collectAsState(initial = "sr")
+            val lang = if (langCode == "en") UiLang.EN else UiLang.SR
+            val scope = rememberCoroutineScope()
+            SrpskiTheme(mode = ThemeMode.fromId(themeId), dynamicColor = dynamic) {
+                CompositionLocalProvider(LocalUiLang provides lang) {
+                    Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                        ) {
+                            AppNav(app, pendingShareText, onShareConsumed = { pendingShareText = null })
+                            LanguageToggle(
+                                lang = lang,
+                                onToggle = {
+                                    scope.launch {
+                                        app.userPrefs.setUiLanguage(if (lang == UiLang.SR) "en" else "sr")
+                                    }
+                                },
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(end = 16.dp, bottom = 16.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -54,6 +105,27 @@ class MainActivity : ComponentActivity() {
         if (!text.isNullOrBlank()) return text.trim()
         val uri = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
         return uri?.toString()
+    }
+}
+
+/** Bottom-right SR/EN pill: flips every interface label between Serbian and English. */
+@Composable
+private fun LanguageToggle(lang: UiLang, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onToggle,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+        shadowElevation = 4.dp,
+        modifier = modifier.semantics {
+            contentDescription = if (lang == UiLang.SR) "Switch interface to English" else "Prebaci na srpski"
+        }
+    ) {
+        Text(
+            if (lang == UiLang.SR) "SR → EN" else "EN → SR",
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+        )
     }
 }
 
@@ -88,9 +160,19 @@ fun AppNav(
 
     NavHost(navController = nav, startDestination = "tree") {
         composable("tree") {
-            SkillTreeScreen(
+            HomeScreen(
                 app = app,
                 onOpenLesson = { lessonId -> nav.navigate("lesson/$lessonId") },
+                onOpenSettings = { nav.navigate("settings") },
+                onOpenInterests = { nav.navigate("interests") },
+                onOpenPacks = { nav.navigate("packs") },
+                onOpenAchievements = { nav.navigate("achievements") }
+            )
+        }
+        composable("settings") {
+            SettingsScreen(
+                app = app,
+                onBack = { nav.popBackStack() },
                 onOpenInterests = { nav.navigate("interests") },
                 onOpenPacks = { nav.navigate("packs") },
                 onOpenAchievements = { nav.navigate("achievements") }

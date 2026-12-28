@@ -25,11 +25,12 @@ android {
             ?: ""
         buildConfigField("String", "YOUTUBE_API_KEY", "\"$youtubeKey\"")
 
-        // Base URL for the content pack index (GitHub Pages).
+        // Content pack index, published by tools/curate to this repo's `content` branch.
+        // raw.githubusercontent.com needs no hosting setup and serves public files over HTTPS.
         buildConfigField(
             "String",
             "CONTENT_PACK_INDEX_URL",
-            "\"https://darionsandri.github.io/srpski-content/packs/index.json\""
+            "\"https://raw.githubusercontent.com/darionsandri/srpski/content/packs/index.json\""
         )
     }
 
@@ -59,6 +60,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.room.runtime)

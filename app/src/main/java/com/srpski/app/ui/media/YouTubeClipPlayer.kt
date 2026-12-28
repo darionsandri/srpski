@@ -1,6 +1,7 @@
 package com.srpski.app.ui.media
 
 import androidx.compose.foundation.layout.Arrangement
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -86,14 +87,14 @@ fun YouTubeClipPlayer(
             OutlinedButton(onClick = {
                 player?.seekTo(startSecSafe)
                 player?.play()
-            }, enabled = !loading) { Text("Replay") }
+            }, enabled = !loading) { Text(t("Ponovo", "Replay")) }
             OutlinedButton(onClick = {
                 slow = !slow
                 player?.setPlaybackRate(
                     if (slow) com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlaybackRate.RATE_0_75
                     else com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlaybackRate.RATE_1
                 )
-            }, enabled = !loading) { Text(if (slow) "Normal speed" else "Slow (0.75x)") }
+            }, enabled = !loading) { Text(if (slow) t("Normalna brzina", "Normal speed") else t("Sporije (0,75x)", "Slow (0.75x)")) }
         }
     }
 

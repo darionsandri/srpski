@@ -1,6 +1,7 @@
 package com.srpski.app.ui.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
+import com.srpski.app.ui.components.t
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,20 +37,14 @@ fun InterestsEditorScreen(app: SrpskiApp, onExit: () -> Unit) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("What I like", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            OutlinedButton(onClick = onExit) { Text("Done") }
-        }
+        com.srpski.app.ui.components.ScreenHeader(t("Šta volim", "What I like"), onBack = onExit)
         Spacer(Modifier.height(12.dp))
         Text(
-            "Boost a topic to see more of it; sharing a matching clip does this automatically.",
+            t("Pojačaj temu da vidiš više lekcija o njoj; deljenje snimka to radi automatski.", "Boost a topic to see more of it; sharing a matching clip does this automatically."),
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(16.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 88.dp)) {
             items(app.topicMap.topics) { topic ->
                 InterestRow(topic, weights[topic.id] ?: InterestUpdater.MIN_WEIGHT) {
                     scope.launch { app.interests.reinforce(listOf(topic.id)) }
@@ -62,9 +57,9 @@ fun InterestsEditorScreen(app: SrpskiApp, onExit: () -> Unit) {
 @Composable
 private fun InterestRow(topic: TopicDef, weight: Double, onBoost: () -> Unit) {
     Column {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(topic.label, style = MaterialTheme.typography.titleMedium)
-            OutlinedButton(onClick = onBoost) { Text("Boost") }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(t(topic.labelSr ?: topic.label, topic.label), style = MaterialTheme.typography.titleMedium)
+            OutlinedButton(onClick = onBoost) { Text(t("Pojačaj", "Boost")) }
         }
         Spacer(Modifier.height(6.dp))
         LinearProgressIndicator(
