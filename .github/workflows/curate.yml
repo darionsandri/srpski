@@ -61,6 +61,9 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WEBSHARE_PROXY_USERNAME: ${{ secrets.WEBSHARE_PROXY_USERNAME }}
+          WEBSHARE_PROXY_PASSWORD: ${{ secrets.WEBSHARE_PROXY_PASSWORD }}
+          CAPTION_PROXY_URL: ${{ secrets.CAPTION_PROXY_URL }}
           TOPICS: ${{ github.event.inputs.topics || 'sport,food,music,travel,film,tech' }}
           PER_TOPIC: ${{ github.event.inputs.per_topic || '3' }}
           VIDEO_URL: ${{ github.event.inputs.video_url }}
