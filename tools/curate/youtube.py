@@ -101,12 +101,28 @@ class CaptionsBlocked(Exception):
 _BLOCK_HINTS = ("RequestBlocked", "IpBlocked", "TooManyRequests", "YouTubeRequestFailed", "PoTokenRequired")
 
 
+def _transcript_api():
+    """YouTube blocks caption requests from cloud servers (GitHub runners included).
+    If WEBSHARE_PROXY_USERNAME/PASSWORD (residential plan) or CAPTION_PROXY_URL is set,
+    route caption requests through it; otherwise connect directly (works from home)."""
+    import os
+    from youtube_transcript_api import YouTubeTranscriptApi
+    user, pw = os.environ.get("WEBSHARE_PROXY_USERNAME"), os.environ.get("WEBSHARE_PROXY_PASSWORD")
+    if user and pw:
+        from youtube_transcript_api.proxies import WebshareProxyConfig
+        return YouTubeTranscriptApi(proxy_config=WebshareProxyConfig(proxy_username=user, proxy_password=pw))
+    url = os.environ.get("CAPTION_PROXY_URL")
+    if url:
+        from youtube_transcript_api.proxies import GenericProxyConfig
+        return YouTubeTranscriptApi(proxy_config=GenericProxyConfig(http_url=url, https_url=url))
+    return YouTubeTranscriptApi()
+
+
 def fetch_transcript(video_id: str, allow_auto: bool = True) -> Transcript | None:
     """Serbian captions only (manual preferred). Cyrillic is transliterated to Latin.
     Returns None when the video has no Serbian captions; raises CaptionsBlocked when
     YouTube blocks the request. Uses the unofficial youtube-transcript-api (see README)."""
-    from youtube_transcript_api import YouTubeTranscriptApi
-    api = YouTubeTranscriptApi()
+    api = _transcript_api()
     try:
         listing = api.list(video_id)
     except Exception as e:
