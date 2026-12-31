@@ -6,7 +6,7 @@ on:
 
 jobs:
   check:
-    runs-on: [self-hosted, Windows, srpski]
+    runs-on: [self-hosted, Windows]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
