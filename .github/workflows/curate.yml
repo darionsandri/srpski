@@ -2,9 +2,13 @@ name: Curate video lessons
 
 # Finds new Serbian YouTube videos for each interest topic, turns them into
 # lessons with Claude, and publishes packs to the `content` branch, which the
-# app reads from raw.githubusercontent.com and auto-installs by interest.
+# app reads and auto-installs by interest.
 #
-# Needs repository secrets: YOUTUBE_API_KEY, ANTHROPIC_API_KEY.
+# Runs on Darion's Windows laptop by default (self-hosted runner labelled
+# "srpski"): YouTube blocks caption downloads from GitHub's own servers.
+# Choose runner=github to run on GitHub instead (only useful with a proxy secret).
+#
+# Secrets: YOUTUBE_API_KEY, ANTHROPIC_API_KEY (optional: WEBSHARE_PROXY_USERNAME/PASSWORD).
 
 on:
   workflow_dispatch:
@@ -25,8 +29,13 @@ on:
         description: "Look again at videos skipped for missing/blocked captions"
         type: boolean
         default: false
+      runner:
+        description: "Where to run: home (your laptop) or github"
+        type: choice
+        options: [home, github]
+        default: home
   schedule:
-    - cron: "17 9 * * 1"   # Mondays 09:17 UTC
+    - cron: "17 23 * * 0"   # Sundays 6:17 PM Toronto (23:17 UTC); waits up to 24 h for the laptop
 
 permissions:
   contents: write
@@ -37,54 +46,32 @@ concurrency:
 
 jobs:
   curate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event.inputs.runner || 'home') == 'home' && fromJSON('["self-hosted", "Windows", "srpski"]') || 'ubuntu-latest' }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check out content branch (create it if missing)
-        run: |
-          if git ls-remote --exit-code --heads origin content >/dev/null; then
-            git clone --depth 1 --branch content "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
-          else
-            mkdir site && cd site && git init -b content
-            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          fi
-
       - uses: actions/setup-python@v5
+        if: runner.os == 'Linux'
         with:
           python-version: "3.12"
 
       - name: Install
-        run: pip install -r tools/curate/requirements.txt
+        run: python -m pip install --quiet -r tools/curate/requirements.txt
 
-      - name: Curate
+      - name: Curate and publish
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WEBSHARE_PROXY_USERNAME: ${{ secrets.WEBSHARE_PROXY_USERNAME }}
           WEBSHARE_PROXY_PASSWORD: ${{ secrets.WEBSHARE_PROXY_PASSWORD }}
           CAPTION_PROXY_URL: ${{ secrets.CAPTION_PROXY_URL }}
-          TOPICS: ${{ github.event.inputs.topics || 'sport,food,music,travel,film,tech' }}
-          PER_TOPIC: ${{ github.event.inputs.per_topic || '3' }}
+          PYTHONUTF8: "1"
+          GIT_TERMINAL_PROMPT: "0"
+          TOPICS: ${{ github.event.inputs.topics }}
+          PER_TOPIC: ${{ github.event.inputs.per_topic }}
           VIDEO_URL: ${{ github.event.inputs.video_url }}
           REMOVE_VIDEO: ${{ github.event.inputs.remove_video }}
           RETRY: ${{ github.event.inputs.retry_skipped }}
-        run: |
-          if [ -n "$REMOVE_VIDEO" ]; then
-            python tools/curate/curate.py --site site --remove "$REMOVE_VIDEO"
-          elif [ -n "$VIDEO_URL" ]; then
-            python tools/curate/curate.py --site site --video "$VIDEO_URL" --topics "${TOPICS%%,*}"
-          else
-            extra=(); [ "$RETRY" = "true" ] && extra+=(--retry-skipped)
-            python tools/curate/curate.py --site site --topics "$TOPICS" --per-topic "$PER_TOPIC" "${extra[@]}"
-          fi
-
-      - name: Publish
-        working-directory: site
-        run: |
-          git config user.name "srpski-curator"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "Curated video lessons $(date -u +%Y-%m-%d)"
-          git push origin content
+        run: python tools/curate/run_job.py

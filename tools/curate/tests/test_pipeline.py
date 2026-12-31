@@ -197,3 +197,17 @@ def test_blocked_captions_are_reported_not_hidden(monkeypatch):
     monkeypatch.setattr(youtube_transcript_api, "YouTubeTranscriptApi", FakeApi)
     with pytest.raises(yt.CaptionsBlocked):
         yt.fetch_transcript("abc123XYZ_-")
+
+
+def test_run_job_maps_workflow_inputs(monkeypatch):
+    import run_job
+    for k in ("TOPICS", "PER_TOPIC", "VIDEO_URL", "REMOVE_VIDEO", "RETRY"):
+        monkeypatch.delenv(k, raising=False)
+    assert run_job.curate_args() == ["--topics", "sport,food,music,travel,film,tech", "--per-topic", "3"]
+    monkeypatch.setenv("RETRY", "true")
+    assert run_job.curate_args()[-1] == "--retry-skipped"
+    monkeypatch.setenv("TOPICS", "music,film")
+    monkeypatch.setenv("VIDEO_URL", "https://youtu.be/abc123XYZ_-")
+    assert run_job.curate_args() == ["--video", "https://youtu.be/abc123XYZ_-", "--topics", "music"]
+    monkeypatch.setenv("REMOVE_VIDEO", "abc123XYZ_-")
+    assert run_job.curate_args() == ["--remove", "abc123XYZ_-"]
