@@ -46,7 +46,7 @@ concurrency:
 
 jobs:
   curate:
-    runs-on: ${{ (github.event.inputs.runner || 'home') == 'home' && fromJSON('["self-hosted", "Windows", "srpski"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.inputs.runner || 'home') == 'home' && fromJSON('["self-hosted", "Windows"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
