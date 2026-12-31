@@ -12,12 +12,22 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import youtube  # noqa: E402
 from lessons import build_lesson  # noqa: E402
 from packs import add_lessons, ensure_site, load_json, remove_video  # noqa: E402
+
+CAPTION_PAUSE_SEC = float(os.environ.get("CAPTION_PAUSE_SEC", "4"))  # be gentle: YouTube rate-limits bursts
+MAX_BLOCKS_IN_A_ROW = 4
+RETRYABLE = ("no serbian captions", "captions blocked", "llm error")
+
+
+class StopRun(Exception):
+    """Something that will fail for every video (billing, repeated blocks): stop and say why."""
+
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -64,11 +74,15 @@ def main() -> int:
     seen_path = args.site / "state" / "seen.json"
     seen: dict = load_json(seen_path, {})
     if args.retry_skipped:
-        seen = {k: v for k, v in seen.items() if v not in ("no serbian captions", "captions blocked")}
+        seen = {k: v for k, v in seen.items() if not v.startswith(RETRYABLE)}
     report = []
     blocked = 0
+    blocks_in_a_row = 0
+    stop_reason = ""
 
     for topic in topics:
+        if stop_reason:
+            break
         if topic not in labels:
             print(f"! unknown topic {topic}"); continue
         added = 0
@@ -77,7 +91,7 @@ def main() -> int:
             if added >= args.per_topic:
                 break
             for q in queries.get(topic, []):
-                if added >= args.per_topic:
+                if added >= args.per_topic or stop_reason:
                     break
                 try:
                     ids = youtube.search(yt_key, q, manual_captions_only=manual_only)
@@ -91,11 +105,18 @@ def main() -> int:
                         seen[v.video_id] = "length"; continue
                     if v.audio_lang and not v.audio_lang.startswith(("sr", "sh")):
                         seen[v.video_id] = f"lang:{v.audio_lang}"; continue
+                    if stop_reason:
+                        break
+                    time.sleep(CAPTION_PAUSE_SEC)
                     try:
                         tr = youtube.fetch_transcript(v.video_id, allow_auto=not args.no_auto_captions)
+                        blocks_in_a_row = 0
                     except youtube.CaptionsBlocked as e:
-                        seen[v.video_id] = "captions blocked"; blocked += 1
+                        blocked += 1; blocks_in_a_row += 1
                         print(f"! YouTube blocked the caption request for {v.video_id} ({e})")
+                        if blocks_in_a_row >= MAX_BLOCKS_IN_A_ROW:
+                            stop_reason = (f"YouTube blocked {blocks_in_a_row} caption requests in a row "
+                                           "(rate limit). Stopped early; try again later.")
                         continue
                     if tr is None:
                         seen[v.video_id] = "no serbian captions"; continue
@@ -106,7 +127,13 @@ def main() -> int:
                     try:
                         lesson, vv, rejected = build_lesson(v, tr, topic, lesson_id)
                     except Exception as e:
-                        seen[v.video_id] = f"llm error: {e}"[:200]; continue
+                        msg = str(e)
+                        if "credit balance" in msg or "authentication" in msg.lower() or "401" in msg:
+                            stop_reason = ("The Anthropic API key can't be used (no credit or invalid key). "
+                                           "Add credit at platform.claude.com/settings/billing, then rerun.")
+                            break
+                        print(f"! lesson writing failed for {v.video_id}: {msg[:160]}")
+                        continue  # not recorded: retried next run
                     if lesson is None:
                         seen[v.video_id] = "rejected: " + "; ".join(rejected)[:300]; continue
                     lessons.append(lesson); vocab.extend(vv)
@@ -122,8 +149,10 @@ def main() -> int:
         seen_path.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print("\n".join(report))
     if blocked:
-        print(f"\n{blocked} caption request(s) were blocked by YouTube. This happens from cloud servers; "
-              "run curation from a home connection instead (see tools/curate/README.md).")
+        print(f"\n{blocked} caption request(s) were blocked by YouTube.")
+    if stop_reason:
+        print(f"\nSTOPPED: {stop_reason}")
+        return 3
     return 0
 
 

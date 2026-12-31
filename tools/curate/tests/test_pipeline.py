@@ -211,3 +211,41 @@ def test_run_job_maps_workflow_inputs(monkeypatch):
     assert run_job.curate_args() == ["--video", "https://youtu.be/abc123XYZ_-", "--topics", "music"]
     monkeypatch.setenv("REMOVE_VIDEO", "abc123XYZ_-")
     assert run_job.curate_args() == ["--remove", "abc123XYZ_-"]
+
+
+def _fake_run(monkeypatch, tmp_path, fetch, build):
+    import argparse
+    import curate
+    import youtube as yt
+    monkeypatch.setattr(curate, "CAPTION_PAUSE_SEC", 0)
+    monkeypatch.setenv("YOUTUBE_API_KEY", "k")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    ids = [f"vid{i:08d}" for i in range(10)]
+    monkeypatch.setattr(yt, "search", lambda *a, **k: ids)
+    monkeypatch.setattr(yt, "details", lambda key, xs: [yt.Video(x, x, "c", 600, "sr") for x in xs])
+    monkeypatch.setattr(yt, "fetch_transcript", fetch)
+    monkeypatch.setattr(curate, "build_lesson", build)
+    monkeypatch.setattr(sys, "argv", ["curate.py", "--site", str(tmp_path), "--topics", "sport", "--per-topic", "3"])
+    return curate.main()
+
+
+def test_stops_on_billing_error_without_marking_videos(monkeypatch, tmp_path):
+    def build(*a):
+        raise RuntimeError("400 Your credit balance is too low to access the Anthropic API")
+    code = _fake_run(monkeypatch, tmp_path, lambda vid, allow_auto=True: TR, build)
+    seen = json.loads((tmp_path / "state/seen.json").read_text())
+    assert code == 3 and not any(v.startswith("llm error") for v in seen.values())
+
+
+def test_stops_after_repeated_blocks(monkeypatch, tmp_path):
+    import youtube as yt
+    calls = []
+
+    def fetch(vid, allow_auto=True):
+        calls.append(vid)
+        raise yt.CaptionsBlocked("IpBlocked")
+    code = _fake_run(monkeypatch, tmp_path, fetch, lambda *a: (None, [], []))
+    import curate
+    assert code == 3 and len(calls) == curate.MAX_BLOCKS_IN_A_ROW
+    seen = json.loads((tmp_path / "state/seen.json").read_text())
+    assert "captions blocked" not in seen.values()  # blocked videos stay eligible
