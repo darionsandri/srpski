@@ -69,10 +69,9 @@ def main() -> int:
         print("GITHUB_TOKEN and GITHUB_REPOSITORY are required"); return 2
     checkout_site(f"https://x-access-token:{token}@github.com/{repo}.git")
     code = subprocess.run([sys.executable, str(HERE / "curate.py"), "--site", str(SITE), *curate_args()]).returncode
-    if code != 0:
-        return code
-    publish()
-    return 0
+    if code in (0, 3):  # 3 = stopped early (billing / rate limit): still save progress, then report failure
+        publish()
+    return code
 
 
 if __name__ == "__main__":
