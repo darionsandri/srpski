@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Srpski" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Srpski" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/srpski_window</item>
+    </style>
 </resources>

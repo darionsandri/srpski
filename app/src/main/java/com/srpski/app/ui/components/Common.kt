@@ -8,6 +8,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import com.srpski.app.ui.theme.FlagBlue
+import com.srpski.app.ui.theme.FlagRed
+import com.srpski.app.ui.theme.FlagWhite
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -31,6 +38,7 @@ fun ScreenHeader(
     onBack: (() -> Unit)? = null,
     actions: @Composable () -> Unit = {}
 ) {
+    Column {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -52,7 +60,28 @@ fun ScreenHeader(
         )
         actions()
     }
+    TricolorBand(Modifier.padding(bottom = 4.dp))
+    }
 }
+
+/** Thin crvena-plava-bela band, the flag's stripes laid end to end. */
+@Composable
+fun TricolorBand(modifier: Modifier = Modifier, width: androidx.compose.ui.unit.Dp = 48.dp) {
+    Row(
+        modifier
+            .width(width)
+            .height(4.dp)
+            .clip(RoundedCornerShape(2.dp))
+    ) {
+        val white = if (MaterialTheme.colorScheme.background.luminanceIsDark()) FlagWhite else MaterialTheme.colorScheme.outlineVariant
+        listOf(FlagRed, FlagBlue, white).forEach {
+            Spacer(Modifier.weight(1f).height(4.dp).background(it))
+        }
+    }
+}
+
+private fun androidx.compose.ui.graphics.Color.luminanceIsDark(): Boolean =
+    (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
 
 /** Small uppercase eyebrow above a group of content. */
 @Composable
