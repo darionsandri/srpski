@@ -511,7 +511,7 @@ private fun VideoQuestionExercise(exercise: ExerciseDef, state: LessonUiState, v
 private fun FeedbackPanel(feedback: Feedback, onNext: () -> Unit) {
     val (color, headline) = when {
         feedback.skipped ->
-            MaterialTheme.colorScheme.tertiary to t("Nema veze — evo odgovora. Vratiće se uskoro.", "No problem — here's the answer. It'll come back soon.")
+            MaterialTheme.colorScheme.primary to t("Nema veze — evo odgovora. Vratiće se uskoro.", "No problem — here's the answer. It'll come back soon.")
         feedback.result == GradeResult.CORRECT -> CorrectGreen to t("Tačno!", "Correct!")
         feedback.result == GradeResult.CORRECT_TYPO ->
             CorrectGreen to t("Tačno — pazi na malu grešku u kucanju.", "Correct — watch the small typo.")
