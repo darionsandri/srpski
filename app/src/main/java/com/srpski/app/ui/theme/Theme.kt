@@ -30,11 +30,14 @@ enum class ThemeMode(val id: String, val label: String) {
     }
 }
 
-// Palette drawn from the Serbian tricolor, softened for daily reading:
-// deep plava for primary actions, crvena reserved for wrong answers,
-// zelena for correct answers, on a warm paper ground (light) or deep ink (dark).
-private val Plava = Color(0xFF1D4E89)
-private val PlavaContainer = Color(0xFFDCE8F7)
+// Serbian flag colours: plava (#0C4076) for primary actions, crvena (#C6363C)
+// as the accent (streaks, highlights, the tricolor band), bela grounds.
+// Zelena stays for correct answers: green = right is a learning convention.
+val FlagRed = Color(0xFFC6363C)
+val FlagBlue = Color(0xFF0C4076)
+val FlagWhite = Color(0xFFFFFFFF)
+private val Plava = FlagBlue
+private val PlavaContainer = Color(0xFFD8E3F3)
 private val PlavaNight = Color(0xFF9DC1EC)
 private val PlavaNightContainer = Color(0xFF1C3A5C)
 private val Crvena = Color(0xFFB3261E)
@@ -57,9 +60,10 @@ private val LightScheme = lightColorScheme(
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFD6EED7),
     onSecondaryContainer = Color(0xFF0E3A12),
-    tertiary = Color(0xFF8A5A00),
-    tertiaryContainer = Color(0xFFFFE0B0),
-    onTertiaryContainer = Color(0xFF2C1A00),
+    tertiary = FlagRed,
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFBDADB),
+    onTertiaryContainer = Color(0xFF410006),
     error = Crvena,
     background = Paper,
     onBackground = Ink,
@@ -85,9 +89,10 @@ private val DarkScheme = darkColorScheme(
     onSecondary = Color(0xFF00390A),
     secondaryContainer = Color(0xFF1F4D23),
     onSecondaryContainer = Color(0xFFD6EED7),
-    tertiary = Color(0xFFF5BE5C),
-    tertiaryContainer = Color(0xFF5C3F00),
-    onTertiaryContainer = Color(0xFFFFE0B0),
+    tertiary = Color(0xFFFFB3B0),
+    onTertiary = Color(0xFF5F1316),
+    tertiaryContainer = Color(0xFF7E2327),
+    onTertiaryContainer = Color(0xFFFFDAD8),
     error = CrvenaNight,
     background = Night,
     onBackground = Color(0xFFE3E6EA),
