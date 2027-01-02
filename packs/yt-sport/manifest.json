@@ -1,0 +1,25 @@
+{
+  "id": "yt-sport",
+  "version": 1,
+  "title": "Video: Sport",
+  "units": [
+    {
+      "id": "v_sport",
+      "title": "Gledaj i uči: Sport",
+      "cefr": "A2",
+      "description": "Kratki snimci sa YouTube-a, sa vežbama",
+      "requiresUnit": null,
+      "lessons": [
+        "v_sport_gg683c5f3vg",
+        "v_sport_HbWHbLkHEws"
+      ],
+      "kind": "video",
+      "topics": [
+        "sport"
+      ]
+    }
+  ],
+  "unitFiles": [
+    "unit.json"
+  ]
+}

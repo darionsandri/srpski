@@ -1,0 +1,717 @@
+{
+  "unitId": "v_sport",
+  "vocab": [
+    {
+      "id": "voc_v_sport_gg683c5f3vg_0",
+      "sr": "sezona",
+      "en": [
+        "season"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_gg683c5f3vg_1",
+      "sr": "igra",
+      "en": [
+        "game",
+        "play"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_gg683c5f3vg_2",
+      "sr": "atmosfera",
+      "en": [
+        "atmosphere"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_gg683c5f3vg_3",
+      "sr": "najbolji",
+      "en": [
+        "the best"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_gg683c5f3vg_4",
+      "sr": "najvažnije",
+      "en": [
+        "most important"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_0",
+      "sr": "povređen",
+      "en": [
+        "injured"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_1",
+      "sr": "utakmica",
+      "en": [
+        "game, match"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_2",
+      "sr": "brat",
+      "en": [
+        "brother"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_3",
+      "sr": "savet",
+      "en": [
+        "advice"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_4",
+      "sr": "teško",
+      "en": [
+        "hard, difficult"
+      ],
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "id": "voc_v_sport_HbWHbLkHEws_5",
+      "sr": "bolje",
+      "en": [
+        "better"
+      ],
+      "tags": [
+        "video"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "v_sport_gg683c5f3vg",
+      "title": "Košarka i atmosfera",
+      "exercises": [
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "id": "v_sport_gg683c5f3vg_e01",
+          "type": "videoWatch",
+          "transcriptSr": "Svi ti momci su odradili odličan posao i to je bilo veoma dobro za nas. Niste igrali dobro u trećoj četvrtini, i to ne samo vi, već ceo tim. Slična situacija se dogodila i pre dva dana protiv Mege. Da li vas to brine i kako to možete da sprečite u narednim utakmicama? Košarka je nesavršena igra i ne možete igrati idealno svih četrdeset minuta. Suština je u tome da izdržite taj nalet protivnika tokom lošijih faza ili četvrtina. To je najvažnije. Imali ste serije pobeda. Koja je razlika sada u poređenju sa periodom kada ste igrali protiv Valensije ili Žalgirisa? Mislim da se još uvek uigravamo. Košarka zahteva hemiju i prilagođavanje na saigrače, rotacije i sve ostalo. Pronalazimo svoj ritam i to je dobro. Najvažnije je da budemo najbolji na kraju sezone. Kada ste potpisali, rekli ste da se radujete igranju sa Džoelom Bolombojem. Kakvo je tvoje iskustvo sa njim i da li je tebi kao plejmejkeru lakše kada imaš takvog centra? Naravno, on donosi element igri koji je veoma težak za čuvanje. U odbrani može sve da preuzme,"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "type": "videoQuestion",
+          "options": [
+            "The first quarter",
+            "The second quarter",
+            "The third quarter",
+            "The fourth quarter"
+          ],
+          "correctIndex": 2,
+          "promptEn": "In which quarter did the team not play well?",
+          "promptSr": "U kojoj četvrtini tim nije igrao dobro?",
+          "id": "v_sport_gg683c5f3vg_e02"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "type": "videoQuestion",
+          "options": [
+            "Mega",
+            "Valensija",
+            "Žalgiris",
+            "Zvezda"
+          ],
+          "correctIndex": 0,
+          "promptEn": "Against whom did a similar situation happen two days ago?",
+          "promptSr": "Protiv koga se slična situacija dogodila pre dva dana?",
+          "id": "v_sport_gg683c5f3vg_e03"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "type": "videoQuestion",
+          "options": [
+            "A perfect game",
+            "An imperfect game",
+            "A very easy game",
+            "A boring game"
+          ],
+          "correctIndex": 1,
+          "promptEn": "What kind of game is basketball, according to the player?",
+          "promptSr": "Kakva je igra košarka, prema igraču?",
+          "id": "v_sport_gg683c5f3vg_e04"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "type": "videoQuestion",
+          "options": [
+            "To withstand the opponent's run",
+            "To change the coach",
+            "To score many points",
+            "To play more slowly"
+          ],
+          "correctIndex": 0,
+          "promptEn": "What is most important during the worse phases?",
+          "promptSr": "Šta je najvažnije u lošijim fazama?",
+          "id": "v_sport_gg683c5f3vg_e05"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 70,
+          "endSec": 149,
+          "type": "videoQuestion",
+          "options": [
+            "To win every game",
+            "To be the best at the end",
+            "To buy new players",
+            "To rest a lot"
+          ],
+          "correctIndex": 1,
+          "promptEn": "What is most important for the end of the season?",
+          "promptSr": "Šta je najvažnije za kraj sezone?",
+          "id": "v_sport_gg683c5f3vg_e06"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 22,
+          "endSec": 35,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e07",
+          "type": "videoGist",
+          "promptEn": "What does the player say about the atmosphere?",
+          "options": [
+            "It is the best he has ever played in",
+            "It is too loud for him",
+            "It is worse than last year",
+            "It is not important to him"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Šta igrač kaže o atmosferi?"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 22,
+          "endSec": 35,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e08",
+          "type": "videoCloze",
+          "transcriptSr": "Igranje ovde nudi najbolju ___ u kojoj sam ikada učestvovao.",
+          "accepted": [
+            "atmosferu"
+          ]
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 22,
+          "endSec": 35,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e09",
+          "type": "videoTranslate",
+          "transcriptSr": "najbolju atmosferu",
+          "accepted": [
+            "najbolju atmosferu"
+          ]
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 90,
+          "endSec": 103,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e10",
+          "type": "videoGist",
+          "promptEn": "What does the player say about basketball?",
+          "options": [
+            "You cannot play perfectly for forty minutes",
+            "You must always play perfectly",
+            "It is only a short game",
+            "It is an easy game"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Šta igrač kaže o košarci?"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 90,
+          "endSec": 103,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e11",
+          "type": "videoCloze",
+          "transcriptSr": "Košarka je ___ igra i ne možete igrati idealno svih četrdeset minuta.",
+          "accepted": [
+            "nesavršena"
+          ]
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 90,
+          "endSec": 103,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e12",
+          "type": "videoTranslate",
+          "transcriptSr": "ne možete igrati idealno",
+          "accepted": [
+            "ne možete igrati idealno"
+          ]
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 113,
+          "endSec": 131,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e13",
+          "type": "videoGist",
+          "promptEn": "What is the team still doing?",
+          "options": [
+            "Getting used to playing together",
+            "Looking for a new coach",
+            "Resting after the season",
+            "Changing the arena"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Šta tim još radi?"
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 113,
+          "endSec": 131,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e14",
+          "type": "videoCloze",
+          "transcriptSr": "Najvažnije je da budemo najbolji na kraju ___.",
+          "accepted": [
+            "sezone"
+          ]
+        },
+        {
+          "youtubeId": "gg683c5f3vg",
+          "startSec": 113,
+          "endSec": 131,
+          "diacriticsSensitive": false,
+          "id": "v_sport_gg683c5f3vg_e15",
+          "type": "videoTranslate",
+          "transcriptSr": "na kraju sezone",
+          "accepted": [
+            "na kraju sezone"
+          ]
+        },
+        {
+          "id": "v_sport_gg683c5f3vg_e16",
+          "type": "multipleChoice",
+          "promptSr": "sezona",
+          "options": [
+            "season",
+            "winter",
+            "stadium",
+            "ticket"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_gg683c5f3vg_0"
+          ]
+        },
+        {
+          "id": "v_sport_gg683c5f3vg_e17",
+          "type": "multipleChoice",
+          "promptSr": "igra",
+          "options": [
+            "game",
+            "shoe",
+            "road",
+            "team"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_gg683c5f3vg_1"
+          ]
+        },
+        {
+          "id": "v_sport_gg683c5f3vg_e18",
+          "type": "multipleChoice",
+          "promptSr": "atmosfera",
+          "options": [
+            "atmosphere",
+            "weather",
+            "audience",
+            "ticket"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_gg683c5f3vg_2"
+          ]
+        },
+        {
+          "id": "v_sport_gg683c5f3vg_e19",
+          "type": "multipleChoice",
+          "promptSr": "najbolji",
+          "options": [
+            "the best",
+            "the worst",
+            "the tallest",
+            "the first"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_gg683c5f3vg_3"
+          ]
+        },
+        {
+          "id": "v_sport_gg683c5f3vg_e20",
+          "type": "multipleChoice",
+          "promptSr": "najvažnije",
+          "options": [
+            "most important",
+            "most difficult",
+            "most expensive",
+            "most beautiful"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_gg683c5f3vg_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v_sport_HbWHbLkHEws",
+      "title": "Bogi mi je kao brat",
+      "exercises": [
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "id": "v_sport_HbWHbLkHEws_e01",
+          "type": "videoWatch",
+          "transcriptSr": "Jednom si rekao, kada ste se mučili sa šutiranjem u SAD-u, da ste imali zajedničke treninge. Kako bi to opisao, komunikaciju i rad sa njim? Da, Bogi, mislim da je bio sjajan za mene, posebno ove sezone. Mnogo me je naučio. Bilo je vremena, na početku sezone, kada smo obojica bili povređeni i trenirali zajedno, radili rehabilitaciju zajedno. I iskreno, do tada sam šutirao oko 20%, a kada sam se vratio, nakon treninga, šutirao sam oko 50%. Očigledno, on je jedan od najboljih šutera u Evropi, tako da je imao mnogo saveta, mnogo dobrih treninga koji su mi pomogli i cenim to. On mi je kao brat. Već si igrao u Nemačkoj, na pripremnom turniru. Kako si video Srbiju u toj utakmici? Da, mislim, očigledno, to je jedna od najboljih ekipa, ako ne i najbolja ekipa u Evropi, tako da će biti teško za nas, ali mi ćemo se truditi, pristupićemo tom meču na isti način kao i svakom drugom, tako da samo moramo da se pripremimo, da pogledamo snimke i da se pripremimo na najbolji mogući način. Šta misliš da vam predstavlja najveći problem na početku?"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "type": "videoQuestion",
+          "options": [
+            "They trained and did rehabilitation",
+            "They travelled to the USA",
+            "They played against each other",
+            "They watched videos only"
+          ],
+          "correctIndex": 0,
+          "promptEn": "What did they do together at the start of the season?",
+          "promptSr": "Šta su radili zajedno na početku sezone?",
+          "id": "v_sport_HbWHbLkHEws_e02"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "type": "videoQuestion",
+          "options": [
+            "About 20%",
+            "About 50%",
+            "About 15%",
+            "About 80%"
+          ],
+          "correctIndex": 1,
+          "promptEn": "How well did he shoot after the training?",
+          "promptSr": "Koliko je šutirao posle treninga?",
+          "id": "v_sport_HbWHbLkHEws_e03"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "type": "videoQuestion",
+          "options": [
+            "He is like a brother to him",
+            "He is his coach",
+            "He is his neighbour",
+            "He is a bad teacher"
+          ],
+          "correctIndex": 0,
+          "promptEn": "What does he say about Bogi?",
+          "promptSr": "Šta on kaže za Bogija?",
+          "id": "v_sport_HbWHbLkHEws_e04"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "type": "videoQuestion",
+          "options": [
+            "A weak team",
+            "A new team",
+            "One of the best teams",
+            "A team without players"
+          ],
+          "correctIndex": 2,
+          "promptEn": "What does he think of Serbia?",
+          "promptSr": "Kakva je Srbija prema njemu?",
+          "id": "v_sport_HbWHbLkHEws_e05"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 33,
+          "endSec": 103,
+          "type": "videoQuestion",
+          "options": [
+            "In a completely new way",
+            "Like every other match",
+            "Without any preparation",
+            "Only with defence"
+          ],
+          "correctIndex": 1,
+          "promptEn": "How will they approach the match?",
+          "promptSr": "Kako će pristupiti meču?",
+          "id": "v_sport_HbWHbLkHEws_e06"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 17,
+          "endSec": 30,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e07",
+          "type": "videoGist",
+          "promptEn": "Where did he see Bogi?",
+          "options": [
+            "In the elevator",
+            "In the street",
+            "At the game",
+            "At a restaurant"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Gde je video Bogija?"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 17,
+          "endSec": 30,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e08",
+          "type": "videoCloze",
+          "transcriptSr": "Da, zapravo sam ga video u ___, ali nadam se da nije ništa ozbiljno.",
+          "accepted": [
+            "liftu"
+          ]
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 17,
+          "endSec": 30,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e09",
+          "type": "videoTranslate",
+          "transcriptSr": "nadam se da nije ništa ozbiljno",
+          "accepted": [
+            "nadam se da nije ništa ozbiljno"
+          ]
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 63,
+          "endSec": 76,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e10",
+          "type": "videoGist",
+          "promptEn": "What did Bogi give him?",
+          "options": [
+            "Good advice and training",
+            "A new ball",
+            "Money",
+            "A place in the team"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Šta je Bogi dao njemu?"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 63,
+          "endSec": 76,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e11",
+          "type": "videoCloze",
+          "transcriptSr": "On mi je kao ___.",
+          "accepted": [
+            "brat"
+          ]
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 63,
+          "endSec": 76,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e12",
+          "type": "videoTranslate",
+          "transcriptSr": "On mi je kao brat",
+          "accepted": [
+            "on mi je kao brat"
+          ]
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 103,
+          "endSec": 123,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e13",
+          "type": "videoGist",
+          "promptEn": "What does he think will happen with every game?",
+          "options": [
+            "It will get better",
+            "It will get worse",
+            "It will be the same",
+            "It will be cancelled"
+          ],
+          "correctIndex": 0,
+          "promptSr": "Šta misli da će biti sa svakom utakmicom?"
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 103,
+          "endSec": 123,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e14",
+          "type": "videoCloze",
+          "transcriptSr": "ali mislim da će sa svakom utakmicom i svakim mečem biti ___.",
+          "accepted": [
+            "bolje"
+          ]
+        },
+        {
+          "youtubeId": "HbWHbLkHEws",
+          "startSec": 103,
+          "endSec": 123,
+          "diacriticsSensitive": false,
+          "id": "v_sport_HbWHbLkHEws_e15",
+          "type": "videoTranslate",
+          "transcriptSr": "mislim da će sa svakom utakmicom",
+          "accepted": [
+            "mislim da će sa svakom utakmicom"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e16",
+          "type": "multipleChoice",
+          "promptSr": "povređen",
+          "options": [
+            "injured",
+            "tired",
+            "late",
+            "famous"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_0"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e17",
+          "type": "multipleChoice",
+          "promptSr": "utakmica",
+          "options": [
+            "game, match",
+            "ticket",
+            "team",
+            "season"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_1"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e18",
+          "type": "multipleChoice",
+          "promptSr": "brat",
+          "options": [
+            "brother",
+            "friend",
+            "father",
+            "coach"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_2"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e19",
+          "type": "multipleChoice",
+          "promptSr": "savet",
+          "options": [
+            "advice",
+            "meeting",
+            "secret",
+            "rule"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_3"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e20",
+          "type": "multipleChoice",
+          "promptSr": "teško",
+          "options": [
+            "hard, difficult",
+            "heavy only",
+            "quick",
+            "cheap"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_4"
+          ]
+        },
+        {
+          "id": "v_sport_HbWHbLkHEws_e21",
+          "type": "multipleChoice",
+          "promptSr": "bolje",
+          "options": [
+            "better",
+            "worse",
+            "later",
+            "bigger"
+          ],
+          "correctIndex": 0,
+          "vocabRefs": [
+            "voc_v_sport_HbWHbLkHEws_5"
+          ]
+        }
+      ]
+    }
+  ]
+}

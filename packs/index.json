@@ -1,4 +1,19 @@
 {
   "schemaVersion": 1,
-  "packs": []
+  "packs": [
+    {
+      "id": "yt-sport",
+      "title": "Video: Sport",
+      "cefr": "A2",
+      "version": 1,
+      "sizeBytes": 21916,
+      "sha256": "ceef523b992e1f38f1f033b0409d323a2dd4d4fc49bb20cd2ef4fe5669a084a8",
+      "requires": [],
+      "minAppVersion": 1,
+      "url": "https://raw.githubusercontent.com/darionsandri/srpski/content/packs/yt-sport/manifest.json",
+      "topics": [
+        "sport"
+      ]
+    }
+  ]
 }
