@@ -20,6 +20,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
+import android.net.Uri
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
@@ -43,6 +47,8 @@ fun YouTubeClipPlayer(
     var player by remember { mutableStateOf<YouTubePlayer?>(null) }
     var slow by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
+    var failed by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     val startSecSafe = (startSec ?: 0).coerceAtLeast(0).toFloat()
 
     Column(modifier = modifier) {
@@ -54,7 +60,7 @@ fun YouTubeClipPlayer(
         ) {
             AndroidView(
                 factory = { ctx ->
-                    val options = IFramePlayerOptions.Builder()
+                    val options = IFramePlayerOptions.Builder(ctx)
                         .controls(1)
                         .rel(0)
                         .ivLoadPolicy(3)
@@ -67,6 +73,10 @@ fun YouTubeClipPlayer(
                                 player = youTubePlayer
                                 loading = false
                                 youTubePlayer.loadVideo(videoId, startSecSafe)
+                            }
+
+                            override fun onError(youTubePlayer: YouTubePlayer, error: PlayerConstants.PlayerError) {
+                                failed = true
                             }
 
                             override fun onCurrentSecond(youTubePlayer: YouTubePlayer, second: Float) {
@@ -83,18 +93,28 @@ fun YouTubeClipPlayer(
         }
 
         Spacer(Modifier.height(8.dp))
+        if (failed) {
+            Text(t("Ovaj snimak ne može da se pusti u aplikaciji.", "This video can't play inside the app."))
+            Spacer(Modifier.height(4.dp))
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = {
                 player?.seekTo(startSecSafe)
                 player?.play()
-            }, enabled = !loading) { Text(t("Ponovo", "Replay")) }
+            }, enabled = !loading && !failed) { Text(t("Ponovo", "Replay")) }
             OutlinedButton(onClick = {
                 slow = !slow
                 player?.setPlaybackRate(
                     if (slow) com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlaybackRate.RATE_0_75
                     else com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlaybackRate.RATE_1
                 )
-            }, enabled = !loading) { Text(if (slow) t("Normalna brzina", "Normal speed") else t("Sporije (0,75x)", "Slow (0.75x)")) }
+            }, enabled = !loading && !failed) { Text(if (slow) t("Normalna brzina", "Normal speed") else t("Sporije (0,75x)", "Slow (0.75x)")) }
+            if (failed) {
+                OutlinedButton(onClick = {
+                    val url = "https://www.youtube.com/watch?v=$videoId&t=${startSecSafe.toInt()}s"
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                }) { Text(t("Otvori na YouTube-u", "Open in YouTube")) }
+            }
         }
     }
 
