@@ -249,3 +249,19 @@ def test_stops_after_repeated_blocks(monkeypatch, tmp_path):
     assert code == 3 and len(calls) == curate.MAX_BLOCKS_IN_A_ROW
     seen = json.loads((tmp_path / "state/seen.json").read_text())
     assert "captions blocked" not in seen.values()  # blocked videos stay eligible
+
+
+def test_invalid_json_gets_one_repair_round():
+    import lessons
+    calls = []
+
+    def llm(prompt):
+        calls.append(prompt)
+        return '{"a": "x" "b": 1}' if len(calls) == 1 else '{"a": "x", "b": 1}'
+    assert lessons.extract_json('{"a": [1, 2,], }') == {"a": [1, 2]}
+    try:
+        import youtube as yt
+        lessons.build_lesson(yt.Video("vid00000000", "t", "c", 600, "sr"), TR, "sport", "l1", llm=llm)
+    except Exception:
+        pass
+    assert len(calls) == 2 and "corrected JSON" in calls[1]

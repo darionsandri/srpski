@@ -67,7 +67,7 @@ def format_captions(tr: Transcript) -> str:
 def call_claude(prompt: str) -> str:
     import anthropic
     client = anthropic.Anthropic()
-    msg = client.messages.create(model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": prompt}])
+    msg = client.messages.create(model=MODEL, max_tokens=8000, messages=[{"role": "user", "content": prompt}])
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 
@@ -75,7 +75,13 @@ def extract_json(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("no JSON object in model output")
-    return json.loads(m.group(0))
+    blob = m.group(0)
+    try:
+        return json.loads(blob)
+    except json.JSONDecodeError:
+        # common slips: trailing commas, smart quotes used as JSON delimiters
+        fixed = re.sub(r",\s*([}\]])", r"\1", blob)
+        return json.loads(fixed)
 
 
 def _no_punct(s: str) -> str:
@@ -200,7 +206,13 @@ def _watch_and_answer(w: dict, tr: Transcript, video: Video, nid, rejected: list
 
 def build_lesson(video: Video, tr: Transcript, topic: str, lesson_id: str, llm=call_claude) -> tuple[dict | None, list[dict], list[str]]:
     prompt = PROMPT.format(title=video.title, channel=video.channel, topic=topic, captions=format_captions(tr))
-    raw = extract_json(llm(prompt))
+    reply = llm(prompt)
+    try:
+        raw = extract_json(reply)
+    except ValueError as e:  # JSONDecodeError is a ValueError
+        raw = extract_json(llm(
+            "This JSON is invalid (" + str(e) + "). Return ONLY the corrected JSON, same content, "
+            "with any double quotes inside strings escaped as \\\".\n\n" + reply))
     exercises, vocab, rejected = validate(raw, tr, video, lesson_id)
     video_ex = [e for e in exercises if e["type"].startswith("video") and e["type"] != "videoWatch"]
     if len(video_ex) < 2:
